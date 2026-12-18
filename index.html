@@ -1,0 +1,5475 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Әлеуметтану және саясаттану — Тест тренажері</title>
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('socquiz_theme');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --bg: #f3f6f4;
+    --bg-elevated: rgba(243, 246, 244, 0.88);
+    --surface: #ffffff;
+    --surface-hover: #f8fbf9;
+    --surface-subtle: #e9efec;
+    --border: #d8e1dc;
+    --border-strong: #bcc9c2;
+    --text: #14211c;
+    --text-secondary: #3c4f47;
+    --text-muted: #5c7068;
+
+    --accent: #0d7c66;
+    --accent-hover: #0a6553;
+    --accent-bright: #10b981;
+    --accent-soft: #e2f3ee;
+    --accent-border: #9cd4c5;
+    --accent-text: #085949;
+
+    --correct: #0f8a5f;
+    --correct-soft: #e4f7ef;
+    --correct-border: #86d4b5;
+    --correct-text: #09583d;
+
+    --wrong: #c83232;
+    --wrong-soft: #fdecec;
+    --wrong-border: #efb2b2;
+    --wrong-text: #8f1f1f;
+
+    --flag: #b4690e;
+    --flag-soft: #fef4e3;
+    --flag-border: #f0ca86;
+    --flag-text: #874e08;
+
+    --pol-bg: #e8effa;
+    --pol-text: #2a4a82;
+    --soc-bg: #e2f3ee;
+    --soc-text: #085949;
+
+    --mark-bg: #fef08a;
+    --mark-text: #14211c;
+
+    --shadow-sm: 0 1px 2px rgba(20, 33, 28, 0.05);
+    --shadow-md: 0 6px 20px rgba(20, 33, 28, 0.06), 0 1px 3px rgba(20, 33, 28, 0.04);
+    --shadow-lg: 0 18px 44px rgba(10, 20, 16, 0.16);
+    --backdrop: rgba(14, 24, 20, 0.45);
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+    --max-w: 780px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0e1412;
+    --bg-elevated: rgba(14, 20, 18, 0.88);
+    --surface: #161f1c;
+    --surface-hover: #1b2622;
+    --surface-subtle: #1f2b27;
+    --border: #283731;
+    --border-strong: #394d45;
+    --text: #e9f0ed;
+    --text-secondary: #c1d0c9;
+    --text-muted: #8ca39a;
+
+    --accent: #10b981;
+    --accent-hover: #34d399;
+    --accent-bright: #34d399;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --accent-border: rgba(16, 185, 129, 0.42);
+    --accent-text: #6ee7b7;
+
+    --correct: #22c55e;
+    --correct-soft: rgba(34, 197, 94, 0.14);
+    --correct-border: rgba(34, 197, 94, 0.45);
+    --correct-text: #86efac;
+
+    --wrong: #f87171;
+    --wrong-soft: rgba(248, 113, 113, 0.13);
+    --wrong-border: rgba(248, 113, 113, 0.45);
+    --wrong-text: #fca5a5;
+
+    --flag: #fbbf24;
+    --flag-soft: rgba(251, 191, 36, 0.14);
+    --flag-border: rgba(251, 191, 36, 0.42);
+    --flag-text: #fde68a;
+
+    --pol-bg: rgba(96, 165, 250, 0.14);
+    --pol-text: #93c5fd;
+    --soc-bg: rgba(16, 185, 129, 0.14);
+    --soc-text: #6ee7b7;
+
+    --mark-bg: rgba(250, 204, 21, 0.32);
+    --mark-text: #fef9c3;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+    --backdrop: rgba(0, 0, 0, 0.62);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    transition: background-color 0.22s ease, color 0.22s ease;
+  }
+
+  button, input, textarea, select {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button {
+    touch-action: manipulation;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .wrap-text {
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Screens */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.22s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes modalPop {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+
+  /* Shared Icon Sizing */
+  .ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .ico-sm { width: 15px; height: 15px; }
+  .ico-lg { width: 22px; height: 22px; }
+
+  /* Sticky Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--bg-elevated);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .topbar-inner {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .progress-track {
+    position: relative;
+    height: 3px;
+    width: 100%;
+    background: var(--surface-subtle);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Buttons */
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    flex-shrink: 0;
+  }
+  .btn-icon:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .btn-icon:active { transform: scale(0.95); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 11px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .btn-ghost:active { transform: scale(0.97); }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 650;
+    box-shadow: var(--shadow-sm);
+    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .btn-primary {
+    color: #062119;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.93rem;
+    font-weight: 600;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-danger-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    background: var(--wrong-soft);
+    border: 1px solid var(--wrong-border);
+    color: var(--wrong-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: filter 0.15s ease, transform 0.1s ease;
+  }
+  .btn-danger-soft:hover { filter: brightness(0.96); }
+  .btn-danger-soft:active { transform: scale(0.97); }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* HOME SCREEN */
+  .home-main {
+    padding-top: max(18px, calc(12px + env(safe-area-inset-top)));
+    padding-bottom: max(28px, calc(20px + env(safe-area-inset-bottom)));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .home-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(13, 124, 102, 0.24);
+  }
+  [data-theme="dark"] .brand-mark {
+    color: #062119;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: clamp(1.22rem, 4vw, 1.55rem);
+    font-weight: 760;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  /* Stats Bar */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  .stat-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .stat-cell + .stat-cell {
+    border-left: 1px solid var(--border);
+    padding-left: 12px;
+  }
+  .stat-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat-value {
+    font-size: 1.05rem;
+    font-weight: 740;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .stat-value.is-accent { color: var(--accent-text); }
+  .stat-value.is-wrong { color: var(--wrong-text); }
+  .mastery-bar {
+    grid-column: 1 / -1;
+    height: 5px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .mastery-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    transition: width 0.35s ease;
+  }
+
+  /* Settings Card */
+  .settings-card {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 650;
+    color: var(--text-muted);
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--accent-text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mode-hint {
+    margin: -6px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .topic-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .pill:hover {
+    border-color: var(--border-strong);
+  }
+  .pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+  }
+  .pill-count {
+    font-size: 0.75rem;
+    opacity: 0.78;
+  }
+
+  .toggles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 560px) {
+    .toggles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 18px;
+    }
+    .toggle-row.span-full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    min-height: 36px;
+  }
+  .toggle-row.hidden {
+    display: none;
+  }
+  .toggle-label-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .toggle-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .toggle-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 25px;
+    flex-shrink: 0;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+  .switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    background: var(--border-strong);
+    transition: background 0.2s ease;
+    pointer-events: none;
+  }
+  .switch-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .switch input:checked + .switch-track {
+    background: var(--accent);
+  }
+  .switch input:checked + .switch-track::after {
+    transform: translateX(19px);
+  }
+  .switch input:focus-visible + .switch-track {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Deck Section */
+  .section-heading {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .deck-featured {
+    width: 100%;
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--accent), #0a6b58);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 10px 26px rgba(13, 124, 102, 0.22);
+    transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  [data-theme="dark"] .deck-featured {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #052219;
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.2);
+  }
+  .deck-featured:hover:not(:disabled) {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+  .deck-featured:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+  .deck-featured-title {
+    font-size: 1.08rem;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+  .deck-featured-meta {
+    margin-top: 3px;
+    font-size: 0.84rem;
+    opacity: 0.88;
+    font-weight: 550;
+  }
+  .deck-featured-play {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  [data-theme="dark"] .deck-featured-play {
+    background: rgba(5, 34, 25, 0.16);
+  }
+
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .deck-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  .deck-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+    min-width: 0;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  }
+  .deck-card:hover:not(.is-disabled):not(:disabled) {
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .deck-card:active:not(.is-disabled):not(:disabled) {
+    transform: scale(0.985);
+  }
+  .deck-card.is-disabled {
+    opacity: 0.62;
+    cursor: default;
+  }
+  .deck-card.is-random {
+    border-color: var(--accent-border);
+    background: linear-gradient(180deg, var(--accent-soft), var(--surface) 72%);
+  }
+  .deck-card.is-mistakes:not(.is-disabled) {
+    border-color: var(--wrong-border);
+    background: linear-gradient(180deg, var(--wrong-soft), var(--surface) 72%);
+  }
+  .deck-card-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .deck-icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    font-weight: 760;
+    flex-shrink: 0;
+  }
+  .deck-card.is-random .deck-icon-box {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .deck-card.is-mistakes:not(.is-disabled) .deck-icon-box {
+    background: var(--wrong-soft);
+    color: var(--wrong-text);
+  }
+  .deck-badge {
+    font-size: 0.72rem;
+    font-weight: 680;
+    color: var(--text-muted);
+    background: var(--surface-subtle);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .deck-card.is-mistakes:not(.is-disabled) .deck-badge {
+    background: var(--wrong-soft);
+    color: var(--wrong-text);
+  }
+  .deck-title {
+    font-size: 0.96rem;
+    font-weight: 710;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .deck-sub {
+    margin-top: 2px;
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  .deck-mistakes-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .bank-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+  .bank-card:hover {
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+  .bank-card:active { transform: scale(0.99); }
+  .bank-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .bank-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--surface-subtle);
+    color: var(--accent-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Full-width mistakes card on 2-col mobile so inline clear button has room */
+  @media (max-width: 639px) {
+    .deck-card.is-mistakes {
+      grid-column: 1 / -1;
+    }
+    .deck-card.is-mistakes-body {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .kb-hint {
+    display: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding-top: 4px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .kb-hint kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 650;
+    color: var(--text-secondary);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  @media (min-width: 760px) {
+    .kb-hint { display: flex; }
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+  }
+  .quiz-progress-text {
+    font-size: 0.94rem;
+    font-weight: 740;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .quiz-deck-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 0 9px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status-pill.is-score {
+    color: var(--correct-text);
+    background: var(--correct-soft);
+    border-color: var(--correct-border);
+  }
+  .status-pill.is-warn {
+    color: var(--flag-text);
+    background: var(--flag-soft);
+    border-color: var(--flag-border);
+  }
+  .status-pill.is-danger {
+    color: var(--wrong-text);
+    background: var(--wrong-soft);
+    border-color: var(--wrong-border);
+    animation: pulseWarn 1.1s ease-in-out infinite;
+  }
+  @keyframes pulseWarn {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+  }
+
+  .quiz-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .map-btn-label {
+    display: none;
+  }
+  @media (min-width: 480px) {
+    .map-btn-label { display: inline; }
+  }
+  .back-btn-label {
+    display: none;
+  }
+  @media (min-width: 430px) {
+    .back-btn-label { display: inline; }
+  }
+
+  .quiz-body {
+    flex: 1;
+    padding-top: 18px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .question-card {
+    padding: 18px 16px;
+    box-shadow: var(--shadow-md);
+    animation: cardSlide 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @media (min-width: 560px) {
+    .question-card {
+      padding: 26px 28px;
+    }
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .q-meta-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .q-num-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    font-size: 0.78rem;
+    font-weight: 720;
+    color: var(--text-secondary);
+  }
+
+  .topic-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 680;
+  }
+  .topic-badge.is-soc {
+    background: var(--soc-bg);
+    color: var(--soc-text);
+  }
+  .topic-badge.is-pol {
+    background: var(--pol-bg);
+    color: var(--pol-text);
+  }
+
+  .mistake-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: var(--radius-pill);
+    background: var(--wrong-soft);
+    color: var(--wrong-text);
+    font-size: 0.72rem;
+    font-weight: 680;
+  }
+
+  .flag-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 620;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    flex-shrink: 0;
+  }
+  .flag-btn:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .flag-btn:active { transform: scale(0.95); }
+  .flag-btn.flagged {
+    background: var(--flag-soft);
+    border-color: var(--flag-border);
+    color: var(--flag-text);
+  }
+  .flag-btn .flag-label {
+    display: none;
+  }
+  @media (min-width: 480px) {
+    .flag-btn .flag-label { display: inline; }
+  }
+
+  .q-stem {
+    margin: 0 0 18px;
+    font-size: clamp(1rem, 2.8vw, 1.18rem);
+    font-weight: 650;
+    line-height: 1.55;
+    color: var(--text);
+    letter-spacing: -0.008em;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.09s ease, box-shadow 0.15s ease;
+  }
+  .option-btn:hover:not(:disabled):not(.is-locked) {
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+  }
+  .option-btn:active:not(:disabled):not(.is-locked) {
+    transform: scale(0.99);
+  }
+  .option-btn.is-locked {
+    cursor: default;
+  }
+
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    font-weight: 740;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .opt-text {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(0.92rem, 2.3vw, 0.99rem);
+    line-height: 1.48;
+    color: var(--text);
+    padding-top: 3px;
+  }
+  .opt-state-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 5px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Exam Neutral Selection */
+  .option-btn.is-selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 1px var(--accent-border);
+  }
+  .option-btn.is-selected .opt-letter {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  [data-theme="dark"] .option-btn.is-selected .opt-letter {
+    color: #062119;
+  }
+
+  /* Study Mode Feedback States */
+  .option-btn.is-correct {
+    border-color: var(--correct);
+    background: var(--correct-soft);
+  }
+  .option-btn.is-correct .opt-letter {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: #ffffff;
+  }
+  [data-theme="dark"] .option-btn.is-correct .opt-letter {
+    color: #04210f;
+  }
+  .option-btn.is-correct .opt-state-icon {
+    display: flex;
+    color: var(--correct);
+  }
+
+  .option-btn.is-wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-soft);
+  }
+  .option-btn.is-wrong .opt-letter {
+    background: var(--wrong);
+    border-color: var(--wrong);
+    color: #ffffff;
+  }
+  [data-theme="dark"] .option-btn.is-wrong .opt-letter {
+    color: #2b0909;
+  }
+  .option-btn.is-wrong .opt-state-icon {
+    display: flex;
+    color: var(--wrong);
+  }
+
+  .option-btn.is-dimmed {
+    opacity: 0.62;
+  }
+
+  .feedback-banner {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 650;
+    animation: fadeIn 0.18s ease both;
+  }
+  .feedback-banner.is-correct {
+    background: var(--correct-soft);
+    border: 1px solid var(--correct-border);
+    color: var(--correct-text);
+  }
+  .feedback-banner.is-wrong {
+    background: var(--wrong-soft);
+    border: 1px solid var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  /* Fixed Bottom Nav */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 28;
+    background: var(--bg-elevated);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .bottom-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .bottom-bar-inner .btn-secondary,
+  .bottom-bar-inner .btn-primary {
+    min-height: 46px;
+  }
+  .bottom-bar-center {
+    font-size: 0.78rem;
+    font-weight: 620;
+    color: var(--text-muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+  @media (max-width: 420px) {
+    .bottom-bar-inner .btn-secondary,
+    .bottom-bar-inner .btn-primary {
+      flex: 1;
+      padding: 0 12px;
+    }
+    .bottom-bar-center {
+      display: none;
+    }
+  }
+
+  /* RESULTS SCREEN */
+  .results-body {
+    padding-top: 20px;
+    padding-bottom: max(36px, calc(24px + env(safe-area-inset-bottom)));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .score-hero {
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 148px;
+    height: 148px;
+  }
+  .ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .ring-track {
+    fill: none;
+    stroke: var(--surface-subtle);
+    stroke-width: 11;
+  }
+  .ring-progress {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 11;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+  }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-pct {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .ring-sub {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    font-weight: 620;
+    color: var(--text-muted);
+  }
+
+  .score-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 760;
+  }
+  .score-meta {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .result-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 520px) {
+    .result-stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .r-stat {
+    padding: 12px 10px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+  }
+  .r-stat-val {
+    font-size: 1.2rem;
+    font-weight: 780;
+    line-height: 1.2;
+  }
+  .r-stat-val.is-correct { color: var(--correct-text); }
+  .r-stat-val.is-wrong { color: var(--wrong-text); }
+  .r-stat-val.is-flag { color: var(--flag-text); }
+  .r-stat-label {
+    margin-top: 2px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .result-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .result-actions > button {
+    flex: 1 1 160px;
+    max-width: 240px;
+  }
+
+  /* Review List */
+  .review-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .review-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 740;
+  }
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .review-item {
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+  }
+  .review-item.is-correct { border-left-color: var(--correct); }
+  .review-item.is-wrong { border-left-color: var(--wrong); }
+  .review-item.is-skipped { border-left-color: var(--flag); }
+
+  .review-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .review-status {
+    font-size: 0.74rem;
+    font-weight: 720;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+  }
+  .review-status.is-correct { background: var(--correct-soft); color: var(--correct-text); }
+  .review-status.is-wrong { background: var(--wrong-soft); color: var(--wrong-text); }
+  .review-status.is-skipped { background: var(--flag-soft); color: var(--flag-text); }
+
+  .review-q {
+    margin: 0 0 10px;
+    font-size: 0.96rem;
+    font-weight: 650;
+    line-height: 1.48;
+  }
+  .review-ans {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 0.87rem;
+    line-height: 1.42;
+    margin-top: 6px;
+  }
+  .review-ans.is-chosen-wrong {
+    background: var(--wrong-soft);
+    color: var(--wrong-text);
+  }
+  .review-ans.is-chosen-wrong .review-ans-text {
+    text-decoration: line-through;
+    opacity: 0.92;
+  }
+  .review-ans.is-right {
+    background: var(--correct-soft);
+    color: var(--correct-text);
+    font-weight: 600;
+  }
+  .review-ans.is-skip-note {
+    background: var(--flag-soft);
+    color: var(--flag-text);
+  }
+  .review-ans-tag {
+    font-weight: 740;
+    flex-shrink: 0;
+  }
+
+  .empty-state {
+    padding: 32px 18px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  /* ANSWER BANK SCREEN */
+  .bank-controls {
+    position: sticky;
+    top: calc(58px + env(safe-area-inset-top));
+    z-index: 25;
+    background: var(--bg-elevated);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0 12px;
+  }
+  .bank-controls-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-ico {
+    position: absolute;
+    left: 13px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 40px 0 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--text-muted);
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.visible { display: flex; }
+  .search-clear:hover { background: var(--surface-subtle); color: var(--text); }
+
+  .bank-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bank-list {
+    padding-top: 14px;
+    padding-bottom: max(36px, calc(24px + env(safe-area-inset-bottom)));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bank-item {
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .bank-item-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .bank-q {
+    margin: 0 0 11px;
+    font-size: 0.97rem;
+    font-weight: 660;
+    line-height: 1.5;
+  }
+  .bank-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bank-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    line-height: 1.42;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+  }
+  .bank-opt.is-right {
+    background: var(--correct-soft);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 640;
+  }
+  .bank-opt-letter {
+    font-weight: 740;
+    flex-shrink: 0;
+    min-width: 18px;
+  }
+  .bank-reveal-btn {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+    font-size: 0.83rem;
+    font-weight: 650;
+  }
+  .bank-reveal-btn:hover { filter: brightness(0.97); }
+
+  mark {
+    background: var(--mark-bg);
+    color: var(--mark-text);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  /* MODALS */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--backdrop);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.16s ease both;
+  }
+  @media (min-width: 560px) {
+    .modal-backdrop {
+      align-items: center;
+    }
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: min(86vh, 680px);
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .modal-sheet.is-compact {
+    max-width: 400px;
+  }
+
+  .modal-head {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-title {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 740;
+  }
+  .modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .modal-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* Map Grid */
+  .map-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    font-weight: 620;
+    color: var(--text-muted);
+  }
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 8px;
+  }
+  .map-cell {
+    position: relative;
+    height: 44px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 720;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+  .map-cell:hover { border-color: var(--border-strong); }
+  .map-cell:active { transform: scale(0.94); }
+  .map-cell.is-answered {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+  }
+  .map-cell.is-correct {
+    background: var(--correct-soft);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+  .map-cell.is-wrong {
+    background: var(--wrong-soft);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+  .map-cell.is-current {
+    box-shadow: 0 0 0 2.5px var(--accent);
+    border-color: var(--accent);
+  }
+  .map-cell .flag-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--flag);
+  }
+
+  .map-legend {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-subtle);
+  }
+  .legend-swatch.is-answered { background: var(--accent-soft); border-color: var(--accent-border); }
+  .legend-swatch.is-correct { background: var(--correct-soft); border-color: var(--correct-border); }
+  .legend-swatch.is-wrong { background: var(--wrong-soft); border-color: var(--wrong-border); }
+  .legend-swatch.is-flag { border-radius: 50%; background: var(--flag); border-color: var(--flag); width: 9px; height: 9px; }
+
+  .confirm-text {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(22px, calc(16px + env(safe-area-inset-bottom)));
+    transform: translate(-50%, 14px);
+    z-index: 80;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.85rem;
+    font-weight: 650;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    max-width: calc(100vw - 28px);
+    text-align: center;
+    transition: opacity 0.2s ease, transform 0.22s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<section id="screen-home" class="screen active" aria-label="Басты бет">
+  <main class="container home-main">
+    <header class="home-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6s3-2 7-2 7 2 7 2v13s-3-1.5-7-1.5S2 19 2 19V6z"/>
+            <path d="M22 6s-3-2-7-2c-1.8 0-3.4.5-4.7 1.1"/>
+            <path d="M16 17.5c2.2.2 4.5 1 6 1.5V6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title wrap-text">Әлеуметтану және саясаттану</h1>
+          <p class="brand-sub">Интерактивті тест тренажері · Офлайн режим</p>
+        </div>
+      </div>
+      <button type="button" class="btn-icon theme-toggle-btn" aria-label="Тақырыпты ауыстыру" title="Жарық / қараңғы режим">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Stats Strip -->
+    <div class="card stats-strip" aria-label="Статистика">
+      <div class="stat-cell">
+        <span class="stat-label">Меңгерілген</span>
+        <span id="stat-mastered" class="stat-value is-accent tabular">0 / 67</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">Қателер</span>
+        <span id="stat-mistakes" class="stat-value tabular">0</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">Соңғы нәтиже</span>
+        <span id="stat-last" class="stat-value tabular">—</span>
+      </div>
+      <div class="mastery-bar" aria-hidden="true">
+        <div id="mastery-fill" class="mastery-fill"></div>
+      </div>
+    </div>
+
+    <!-- Settings Card -->
+    <section class="card settings-card" aria-label="Баптаулар">
+      <div class="segmented" role="tablist" aria-label="Тест режимі">
+        <button type="button" id="mode-study" class="seg-btn active" role="tab" aria-selected="true">Оқу режимі</button>
+        <button type="button" id="mode-exam" class="seg-btn" role="tab" aria-selected="false">Емтихан режимі</button>
+      </div>
+      <p id="mode-hint" class="mode-hint">Жауапты басқанда бірден дұрыс/қате екенін көрсетеді.</p>
+
+      <div id="home-topic-pills" class="topic-row" role="group" aria-label="Тақырып сүзгісі">
+        <button type="button" class="pill active" data-topic="ALL">Барлығы <span class="pill-count tabular" id="topic-cnt-all">(67)</span></button>
+        <button type="button" class="pill" data-topic="Әлеуметтану">Әлеуметтану <span class="pill-count tabular" id="topic-cnt-soc">(41)</span></button>
+        <button type="button" class="pill" data-topic="Саясаттану">Саясаттану <span class="pill-count tabular" id="topic-cnt-pol">(26)</span></button>
+      </div>
+
+      <div class="toggles-grid">
+        <label class="toggle-row">
+          <span class="toggle-label-group">
+            <span class="toggle-label">Сұрақтарды араластыру</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="opt-shuffle-q" checked>
+            <span class="switch-track"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <span class="toggle-label-group">
+            <span class="toggle-label">Жауаптарды араластыру</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="opt-shuffle-a" checked>
+            <span class="switch-track"></span>
+          </span>
+        </label>
+
+        <label id="timer-toggle-row" class="toggle-row span-full hidden">
+          <span class="toggle-label-group">
+            <span class="toggle-label">Кері санақ таймері</span>
+            <span class="toggle-sub">Әр сұраққа 1 минут (ең азы 15 мин). Өшірулі болса — жалпы уақыт саналады.</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="opt-timer">
+            <span class="switch-track"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <h2 class="section-heading">Жинақтар мен нұсқалар</h2>
+
+    <button type="button" id="deck-unique" class="deck-featured">
+      <div class="wrap-text">
+        <div class="deck-featured-title">Барлық бірегей сұрақтар</div>
+        <div id="deck-unique-meta" class="deck-featured-meta tabular">67 сұрақ · Қайталанбайтын толық база</div>
+      </div>
+      <div class="deck-featured-play" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.5v13l11-6.5L8 5.5z"/>
+        </svg>
+      </div>
+    </button>
+
+    <div class="deck-grid">
+      <button type="button" id="deck-random" class="deck-card is-random">
+        <div class="deck-card-top">
+          <span class="deck-icon-box" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"/>
+              <line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/>
+              <line x1="15" y1="15" x2="21" y2="21"/>
+              <line x1="4" y1="4" x2="9" y2="9"/>
+            </svg>
+          </span>
+          <span id="deck-random-count" class="deck-badge tabular">25 сұрақ</span>
+        </div>
+        <div>
+          <div class="deck-title">Кездейсоқ емтихан</div>
+          <div class="deck-sub">Сүзілген базадан</div>
+        </div>
+      </button>
+
+      <button type="button" class="deck-card" data-variant="v1">
+        <div class="deck-card-top">
+          <span class="deck-icon-box tabular">1</span>
+          <span id="deck-v1-count" class="deck-badge tabular">25 сұрақ</span>
+        </div>
+        <div>
+          <div class="deck-title">1-нұсқа</div>
+          <div class="deck-sub">Толық нұсқа</div>
+        </div>
+      </button>
+
+      <button type="button" class="deck-card" data-variant="v2">
+        <div class="deck-card-top">
+          <span class="deck-icon-box tabular">2</span>
+          <span id="deck-v2-count" class="deck-badge tabular">25 сұрақ</span>
+        </div>
+        <div>
+          <div class="deck-title">2-нұсқа</div>
+          <div class="deck-sub">Толық нұсқа</div>
+        </div>
+      </button>
+
+      <button type="button" class="deck-card" data-variant="v3">
+        <div class="deck-card-top">
+          <span class="deck-icon-box tabular">3</span>
+          <span id="deck-v3-count" class="deck-badge tabular">25 сұрақ</span>
+        </div>
+        <div>
+          <div class="deck-title">3-нұсқа</div>
+          <div class="deck-sub">Толық нұсқа</div>
+        </div>
+      </button>
+
+      <button type="button" class="deck-card" data-variant="v4">
+        <div class="deck-card-top">
+          <span class="deck-icon-box tabular">4</span>
+          <span id="deck-v4-count" class="deck-badge tabular">14 сұрақ</span>
+        </div>
+        <div>
+          <div class="deck-title">4-нұсқа</div>
+          <div class="deck-sub">Қысқа нұсқа</div>
+        </div>
+      </button>
+
+      <div id="deck-mistakes" class="deck-card is-mistakes is-disabled" role="button" tabindex="-1" aria-disabled="true">
+        <div class="deck-card-top">
+          <span class="deck-icon-box" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4M12 17h.01"/>
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            </svg>
+          </span>
+          <span id="deck-mistakes-badge" class="deck-badge tabular">0 сұрақ</span>
+        </div>
+        <div class="deck-mistakes-row">
+          <div>
+            <div class="deck-title">Қателермен жұмыс</div>
+            <div id="deck-mistakes-sub" class="deck-sub">Әзірге қате жоқ</div>
+          </div>
+          <button type="button" id="btn-clear-mistakes" class="btn-danger-soft" style="display:none;">Тазалау</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="btn-open-bank" class="bank-card">
+      <div class="bank-left">
+        <span class="bank-icon" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <div>
+          <div class="deck-title">Жауаптар базасы / Іздеу</div>
+          <div class="deck-sub">Барлық сұрақтар, іздеу және жауаптарды жасырып қайталау</div>
+        </div>
+      </div>
+      <svg class="ico" style="color:var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+
+    <div class="kb-hint" aria-hidden="true">
+      <span><kbd>1–5</kbd> / <kbd>A–E</kbd> таңдау</span>
+      <span><kbd>Enter</kbd> / <kbd>→</kbd> келесі</span>
+      <span><kbd>←</kbd> алдыңғы</span>
+      <span><kbd>F</kbd> белгілеу</span>
+      <span><kbd>M</kbd> карта</span>
+    </div>
+  </main>
+</section>
+
+<!-- QUIZ SCREEN -->
+<section id="screen-quiz" class="screen" aria-label="Тест">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" id="btn-quiz-back" class="btn-ghost" aria-label="Басты бетке оралу">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span class="back-btn-label">Басты</span>
+      </button>
+
+      <div class="quiz-header-center">
+        <div id="quiz-progress-text" class="quiz-progress-text tabular">1 / 25</div>
+        <div id="quiz-deck-label" class="quiz-deck-label">1-нұсқа</div>
+      </div>
+
+      <div class="quiz-header-right">
+        <span id="quiz-status-pill" class="status-pill tabular" aria-live="polite">0:00</span>
+        <button type="button" id="btn-open-map" class="btn-ghost" aria-label="Сұрақтар картасы">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span class="map-btn-label">Карта</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="quiz-progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="container quiz-body">
+    <article id="question-card" class="card question-card">
+      <div class="q-meta">
+        <div class="q-meta-left">
+          <span id="q-num-badge" class="q-num-badge tabular">№1</span>
+          <span id="q-topic-badge" class="topic-badge is-soc">Әлеуметтану</span>
+          <span id="q-mistake-tag" class="mistake-tag" style="display:none;">Бұрын қателескен</span>
+        </div>
+        <button type="button" id="btn-flag-q" class="flag-btn" aria-pressed="false" aria-label="Сұрақты белгілеу">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3h14v18l-7-4-7 4V3z"/>
+          </svg>
+          <span class="flag-label">Белгілеу</span>
+        </button>
+      </div>
+
+      <h2 id="q-stem" class="q-stem wrap-text"></h2>
+      <div id="q-options" class="options-list" role="group" aria-label="Жауап нұсқалары"></div>
+      <div id="q-feedback" class="feedback-banner" style="display:none;" role="status" aria-live="polite"></div>
+    </article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="container bottom-bar-inner">
+      <button type="button" id="btn-prev" class="btn-secondary">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Алдыңғы
+      </button>
+      <span id="bottom-answered-info" class="bottom-bar-center tabular"></span>
+      <button type="button" id="btn-next" class="btn-primary">
+        <span id="btn-next-label">Келесі</span>
+        <svg id="btn-next-ico" class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+</section>
+
+<!-- RESULTS SCREEN -->
+<section id="screen-results" class="screen" aria-label="Нәтижелер">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" id="btn-results-home-top" class="btn-ghost">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span>Басты</span>
+      </button>
+      <div class="quiz-header-center">
+        <div class="quiz-progress-text">Нәтиже</div>
+        <div id="results-deck-sub" class="quiz-deck-label"></div>
+      </div>
+      <button type="button" class="btn-icon theme-toggle-btn" aria-label="Тақырыпты ауыстыру">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container results-body">
+    <section class="card score-hero">
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="50"/>
+          <circle id="ring-progress" class="ring-progress" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+        </svg>
+        <div class="ring-center">
+          <span id="results-pct" class="ring-pct tabular">0%</span>
+          <span id="results-frac" class="ring-sub tabular">0 / 0</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 id="results-title" class="score-title">Нәтиже</h2>
+        <p id="results-meta" class="score-meta"></p>
+      </div>
+
+      <div class="result-stats">
+        <div class="r-stat">
+          <div id="res-correct" class="r-stat-val is-correct tabular">0</div>
+          <div class="r-stat-label">Дұрыс</div>
+        </div>
+        <div class="r-stat">
+          <div id="res-wrong" class="r-stat-val is-wrong tabular">0</div>
+          <div class="r-stat-label">Қате</div>
+        </div>
+        <div class="r-stat">
+          <div id="res-skipped" class="r-stat-val is-flag tabular">0</div>
+          <div class="r-stat-label">Өткізілген</div>
+        </div>
+        <div class="r-stat">
+          <div id="res-time" class="r-stat-val tabular">0:00</div>
+          <div class="r-stat-label">Уақыт</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="btn-retry-wrong" class="btn-primary" style="display:none;">Қателерді қайталау</button>
+        <button type="button" id="btn-restart" class="btn-secondary">Қайта бастау</button>
+        <button type="button" id="btn-results-home" class="btn-secondary">Басты бет</button>
+      </div>
+    </section>
+
+    <div class="review-header">
+      <h3 class="review-title">Жауаптарды тексеру</h3>
+      <div id="review-tabs" class="topic-row" role="tablist" aria-label="Шолу сүзгісі">
+        <button type="button" class="pill active" data-filter="all">Барлығы</button>
+        <button type="button" class="pill" data-filter="wrong">Қателер</button>
+        <button type="button" class="pill" data-filter="correct">Дұрыс</button>
+      </div>
+    </div>
+
+    <div id="review-list" class="review-list"></div>
+  </main>
+</section>
+
+<!-- ANSWER BANK SCREEN -->
+<section id="screen-bank" class="screen" aria-label="Жауаптар базасы">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" id="btn-bank-back" class="btn-ghost">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span class="back-btn-label">Басты</span>
+      </button>
+      <div class="quiz-header-center">
+        <div class="quiz-progress-text">Жауаптар базасы</div>
+      </div>
+      <span id="bank-count-badge" class="status-pill tabular">67 / 67</span>
+    </div>
+  </header>
+
+  <div class="bank-controls">
+    <div class="container bank-controls-inner">
+      <div class="search-wrap">
+        <svg class="ico search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="bank-search" class="search-input" type="search" placeholder="Сұрақ немесе жауап іздеу..." autocomplete="off" spellcheck="false" aria-label="Сұрақ немесе жауап іздеу">
+        <button type="button" id="bank-search-clear" class="search-clear" aria-label="Іздеуді тазалау">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bank-filter-row">
+        <div id="bank-topic-pills" class="topic-row" role="group" aria-label="База тақырыбы">
+          <button type="button" class="pill active" data-topic="ALL">Барлығы</button>
+          <button type="button" class="pill" data-topic="Әлеуметтану">Әлеуметтану</button>
+          <button type="button" class="pill" data-topic="Саясаттану">Саясаттану</button>
+        </div>
+
+        <button type="button" id="btn-toggle-hide-ans" class="btn-ghost">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span id="hide-ans-label">Жауаптарды жасыру</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container bank-list" id="bank-list"></main>
+</section>
+
+<!-- QUESTION MAP MODAL -->
+<div id="modal-map" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 id="map-modal-title" class="modal-title">Сұрақтар картасы</h3>
+      <button type="button" class="btn-icon" id="btn-close-map" aria-label="Жабу">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="map-summary" class="map-summary tabular"></div>
+      <div id="map-grid" class="map-grid"></div>
+      <div id="map-legend" class="map-legend"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" id="btn-map-close-foot" class="btn-secondary">Жабу</button>
+      <button type="button" id="btn-map-finish" class="btn-primary">Тестті аяқтау</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal-sheet is-compact">
+    <div class="modal-head">
+      <h3 id="confirm-title" class="modal-title">Растау</h3>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message" class="confirm-text"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" id="btn-confirm-cancel" class="btn-secondary">Болдырмау</button>
+      <button type="button" id="btn-confirm-ok" class="btn-primary">Растау</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const QUIZ_DATA = {
+  unique: [
+    // v1: q01-q25
+    {
+      uid: "q01",
+      q: "Әлеуметтік құрылым – бұл:",
+      options: [
+        "нақты өмір сүретін, эмпирикалық есепке алынған жеке адамдардың жиынтығы",
+        "қарама – қарсы мақсаттар, көзқарастар мен пікірлердің қақтығысуы",
+        "әлеуметтік құрылымдағы элементтердің тұрақты байланысы",
+        "әлеуметтік байланыстарды құрайтын элементтердің қақтығысуы",
+        "әлеуметтік байланыстар"
+      ],
+      answer: 2,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q02",
+      q: "............ қоғамдық еңбек бөлінісінен, адамдардың кәсіби мамандану дәрежесінен, еңбекақысының мөлшерінен, тұрмыс жағдайынан т.б. туындайды.",
+      options: [
+        "психологиялық теңсіздік",
+        "материалдық теңсіздік",
+        "табиғи теңсіздік",
+        "саяси теңсіздік",
+        "әлеуметтік теңсіздік"
+      ],
+      answer: 4,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q03",
+      q: "Әлеуметтанудағы алғашқы бағыт:",
+      options: [
+        "интернационализм",
+        "марксизм",
+        "идеализм",
+        "позитивизм",
+        "материализм"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q04",
+      q: "”Социализация“ термині:",
+      options: [
+        "қандай да бір әлеуметтік рөлді ойнау",
+        "қоғамдағы индивидаралық қарым-қатынас нормалары",
+        "адамның туа біткен сапаларын өзгерту",
+        "индивидтің әлеуметтік белсенділігі",
+        "индивидтің әлеуметтік нормалар мен құндылықтарды, мінез-қылық үлгілерін меңгеру процесі"
+      ],
+      answer: 4,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q05",
+      q: "Қандай да бір саяси күштердің өз мақсаттарына жету үшін дін атынан мемлекетке қарсы жасалған немесе бағытталған күресі, адамдардың дінге деген құрметі мен сенімін өз мақсаттарына кеңінен пайдалану",
+      options: [
+        "джихад",
+        "діни революция",
+        "діни фанатизм",
+        "діни экстремизм мен терроризм",
+        "реформация"
+      ],
+      answer: 3,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q06",
+      q: "\"Саясат\" ұғымының мәні:",
+      options: [
+        "мемлекеттік және қоғамдық істерді басқару өнері",
+        "халық билігі",
+        "шексіз билік жүргізу өнері",
+        "саяси билікті жүргізу және ұстап тұру өнері",
+        "көсем билігі"
+      ],
+      answer: 0,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q07",
+      q: "Әлеуметтік жүйенің жеке құрылымдық бөліктерін (мысалы, әлеуметтік топтар социологиясы, тұлға социологиясы, білім социологиясы, отбасы социологиясы т.б.) олардың арасындағы өзарәрекеттесулер мен заңдылықтарды, сондай – ақ интеракцияны зерттейтін социология бөлімі?",
+      options: [
+        "стратификация",
+        "позитивизм",
+        "макросоциология",
+        "микросоциология"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q08",
+      q: "Қоғам дегеніміз не?",
+      options: [
+        "әртүрлі тарихи және табиғи жағдайларға тәуелділігіне байланысты қоғамның ұйымдасу деңгейі",
+        "қоғамды өз идеалдарына сәйкес құруға ұмтылу жолында біріккен адамдар жиынтығы",
+        "қоғамның әлеуметтік құрылымы және ондағы әлеуметтік теңсіздік, осы теңсіздік негізінде әлеуметтік жікке немесе тапқа бөлінушілік",
+        "өздерінің қажеттіліктерін қанағаттандыру мақсатындағы адамдардың өзара байланыс пен өзара әрекетінің қалыптасқан формаларының тарихи бірлестігі",
+        "бір аймақты мекендеген, бір тілде сөйлейтін, бір мемлекетте өмір сүретін адамдардың жиынтығы"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q09",
+      q: "Қоғамның негізгі даму жолдары қандай?",
+      options: [
+        "революциялық",
+        "революциялық және эволюциялық үйлесімділігі",
+        "эволюциялық",
+        "әлеуметтік қақтығыстар мен революциялар ауысуы",
+        "реформалық және идеологиялықтың үйлесімділігі"
+      ],
+      answer: 1,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q10",
+      q: "Әлеуметтік норма дегенді қалай түсінесіз?",
+      options: [
+        "әлеуметтік көрсеткіштердің регламентивті мәні",
+        "қоғамдағы діни ережелер жиынтығы",
+        "құқық негіздері",
+        "қызметтік-кәсіби инструкция",
+        "қоғамдағы мінез-қылық үлгілері жиынтығы"
+      ],
+      answer: 4,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q11",
+      q: "Қоғамды басқару мақсатында адамдардың, топтардың немесе ұйымдардың өз еркін басқа адамдарға жүргізу қабілеті мен мүмкіндігі. Басқаша айтқанда, мемлекет пен саяси институттар арқылы қоғамға міндетті шешімдер қабылдап, оны орындауды қамтамасыз ету құқығы мен күші.",
+      options: [
+        "саяси идеология",
+        "саяси режим",
+        "саяси жүйе",
+        "саяси билік",
+        "саясат"
+      ],
+      answer: 3,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q12",
+      q: "Қоғамдық келісім шарт теориясын жасаған кім?",
+      options: [
+        "Ж.Ж.Руссо",
+        "Ф.Энгельс",
+        "Т.Гоббс",
+        "А.Смит",
+        "О.Конт"
+      ],
+      answer: 0,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q13",
+      q: "Экономика әлеуметтік институт ретінде қандай қатынастарды реттейді?",
+      options: [
+        "Рухани қатынастарды",
+        "Өндіріс, бөлу, айырбастау және тұтыну қатынастарын",
+        "Сауда-саттық қатынастарын",
+        "Саяси қатынастарды"
+      ],
+      answer: 1,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q14",
+      q: "Басқару формасына қарай мемлекет қалай бөлінеді?",
+      options: [
+        "абсолютті және конституциялық монархия",
+        "монархия және республика",
+        "президенттік және парлементтік республика",
+        "демократия және тоталитаризм, авторитаризм",
+        "унитарлы, федеративті, конфедеративті"
+      ],
+      answer: 1,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q15",
+      q: "Қоғамның барлық әлеуметтік құрылымындағы түбегейлі, сапалы төңкерістер?",
+      options: [
+        "әлеуметтік прогресс",
+        "әлеуметтік стратификация",
+        "әлеуметтік идеология",
+        "әлеуметтік революция",
+        "әлеуметтік регресс"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q16",
+      q: "Гуманистік бағыттағы әлеуметтік нормалар, құндылықтар, рөлдер, наным-сенімдер, әдет-ғұрыптар мен мінез-құлық стандарттары жүйесін қамтитын маңызды әлеуметтік институт?",
+      options: [
+        "ғылым",
+        "өркениет",
+        "мемлекет",
+        "саясат",
+        "дін"
+      ],
+      answer: 4,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q17",
+      q: "Материалдық және әлеуметтік қажеттіліктерді қанағаттандыруға жеткілікті тұрақты табысы бар адамдардың әлеуметтік тобы?",
+      options: [
+        "төменгі тап",
+        "жоғары тап",
+        "құлдар",
+        "пролетариат",
+        "орта тап"
+      ],
+      answer: 4,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q18",
+      q: "Діннің әлеуметтік институт ретіндегі негізгі қызметі қандай?",
+      options: [
+        "Қоғамның бөлінуіне ықпал ету",
+        "Қоғамды біріктіру және мінез-құлықты реттеу",
+        "Табиғи ресурстарды бөлу",
+        "Әлеуметтік бақылау"
+      ],
+      answer: 1,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q19",
+      q: "Әкімшілік- территориялық ұйымдасуына байланысты мемлекет қандай түрлерге бөлінеді?",
+      options: [
+        "демократия, тоталитаризм, авторитаризм",
+        "монархиялық және республикалық",
+        "демократиялық, федерациялық және конфедерациялық",
+        "унитарлы, федерациялық, конфедерациялық",
+        "либералды және консервативті, марксистік"
+      ],
+      answer: 3,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q20",
+      q: "Саяси идеология дегеніміз не?",
+      options: [
+        "мемлекеттік басқару органдарының жүйесі",
+        "әлеуметтік топтардың мүдделерін білдіретін саяси идеялар мен құндылықтар жүйесі",
+        "саяси билікті жүзеге асыру әдістерінің жиынтығы",
+        "мемлекеттен тәуелсіз, ерікті түрде құрылған қоғамдық ұйымдар, бірлестіктер, қозғалыстар мен жеке азаматтардың өзара әрекеттесу жүйесі",
+        "саяси жүйенің басты элементтерінің әрекеттесу жүйесі"
+      ],
+      answer: 1,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q21",
+      q: "Жеке адамның әлеуметтік жүйедегі нақты алатын орны?",
+      options: [
+        "әлеуметтік ролі",
+        "жеке адамның диспозициясы",
+        "әлеуметтік жағдайы",
+        "әлеуметтік мәртебесі",
+        "жеке басының тәуелсіздігі"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q22",
+      q: "Қоғамдық өндіріс жүйесінде алатын орны мен өндіріс құрал – жабдықтарына қатынасына қарай және қоғамдық байлықтан алатын үлесінің көлемі мен сол үлесті алудын әдісіне байланысты жіктелетін адамдардың үлкен тобы?",
+      options: [
+        "негізгі тап",
+        "сословие",
+        "пролетариат",
+        "тап",
+        "каста"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q23",
+      q: "Жеке адамның қиындықтарын аса маңызды қоғамдық проблема, жалпыға ортақ проблема деп түсіну?",
+      options: [
+        "жаһандық мәселе",
+        "қоғамдық мәселе",
+        "әлеуметтік мінез-құлық",
+        "әлеуметтік қиял"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q24",
+      q: "Референдум – бұл:",
+      options: [
+        "территория шекарасын өзгерту үшін дауысқа салуы",
+        "саяси партияның үміткерін сайлауы",
+        "мемлекет үшін маңызды шешім қабылдауда жалпы ұлттық дауысқа салуы",
+        "азаматтықты алу мәселесі бойынша дауысқа салу",
+        "бизнесменді сайлау"
+      ],
+      answer: 2,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q25",
+      q: "Басқаның өмір сүру салтына, мінез-құлқына, салт-дәстүрлеріне идея, сенімдеріне төзімділік көрсету:",
+      options: [
+        "толерантность",
+        "конформизм",
+        "социализация",
+        "эмпатия",
+        "адаптация"
+      ],
+      answer: 0,
+      topic: "Әлеуметтану"
+    },
+    // v2 unique: q26-q43
+    {
+      uid: "q26",
+      q: "П. А. Сорокин қай тұжырымдаманың авторы болып саналады?",
+      options: [
+        "Қоғамның мәдени-тарихи типтері теориясы",
+        "Диалектикалық материализм",
+        "Субъективтік идеализм",
+        "Әлеуметтік стратификация мен мобильділік",
+        "Тарихи материализм"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q27",
+      q: "Әлеуметтану ғылымына арналған алғашқы ғылыми еңбек қайсы?",
+      options: [
+        "Н. Макиавелли «Государь»",
+        "К. Маркс «Капитал»",
+        "Аристотель «Саясат»",
+        "Ф. Энгельс «Отбасы, жеке меншік және мемлекеттің шығуы»",
+        "О. Конт «Позитивтік философия курсы»"
+      ],
+      answer: 4,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q28",
+      q: "Мемлекеттегі жоғары билік мұрагерлік арқылы берілетін басқару формасы қандай?",
+      options: [
+        "Аралас республика",
+        "Президенттік республика",
+        "Республика",
+        "Парламенттік республика",
+        "Монархия"
+      ],
+      answer: 4,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q29",
+      q: "Билікті белгілі бір мақсатка, белгілеген нәтижеге, қорытындыға жету мүмкіндігі деп түсіндіретін анықтама - ...",
+      options: [
+        "Бихевиористік анықтама",
+        "Структуралистік анықтама",
+        "Телеологиялық анықтама",
+        "Инструменталистік анықтама",
+        "Конфликтік анықтама"
+      ],
+      answer: 2,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q30",
+      q: "Бюрократияның дамуын тарихи процестің жағымды болашағы ретінде дәлелдеген әлеуметтанушы кім?",
+      options: [
+        "А. Голднер",
+        "М. Вебер",
+        "Т. Парсонс",
+        "А. Пригожин",
+        "А. Ядов"
+      ],
+      answer: 1,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q31",
+      q: "Қоғамдағы билікті ұйымдастыруға, оны жүзеге асыруға және саяси қатынастарды реттеуге арналған институттар, нормалар, ұйымдар мен процестер жиынтығы қалай аталады?",
+      options: [
+        "Саяси идеология",
+        "Саяси билік",
+        "Саяси режим",
+        "Саяси жүйе"
+      ],
+      answer: 3,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q32",
+      q: "Құқықтық мемлекет құрудың негізгі принципін көрсетіңіз.",
+      options: [
+        "Азаматтардың жеке мүлкіне қол сұқпау",
+        "Үкімет пен жеке адамның тең жауапкершілігі",
+        "Бұқараны саясатқа араластыру",
+        "Заңның демократиялылығы, оның үстемдік құруы"
+      ],
+      answer: 3,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q33",
+      q: "Қоғаммен тығыз байланыста қалыптасқан адамның әлеуметтік өмірінің мәнді жақтарын сипаттайтын ұғым қандай?",
+      options: [
+        "Тұлға",
+        "Индивид",
+        "Адам",
+        "Индивидуалдылық",
+        "Шебер адам"
+      ],
+      answer: 0,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q34",
+      q: "Қай басқару формасында монархтың билігі шектеулі, заңдарды парламент қабылдайды, ал үкімет парламенттік көпшілік негізінде құрылып, парламентке есеп береді?",
+      options: [
+        "Парламенттік республикада",
+        "Президенттік республикада",
+        "Демократиялық қоғамда",
+        "Абсолютті монархияда",
+        "Парламенттік монархияда"
+      ],
+      answer: 4,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q35",
+      q: "Саяси институттарға не жатады?",
+      options: [
+        "Мемлекет, саяси партиялар, кәсіподақтар, діни және мәдени, құқықтық мекемелер, саяси режимдер, саяси идеология",
+        "Мемлекет, саяси партиялар, қоғамдық-саяси ұйымдар мен қозғалыстар, сайлау институттары",
+        "Барлық мемлекеттік және мемлекеттік емес ұйымдар мен қозғалыстар, халықаралық ұйымдар мен қозғалыстар",
+        "Құқық қорғау органдары, ұлттық қауіпсіздік комитеттері, әскери институттар"
+      ],
+      answer: 1,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q36",
+      q: "Авторитаризмнің тоталитаризмнен басты айырмашылығы қандай?",
+      options: [
+        "Саясаттан басқа салаларда салыстырмалы еркіндіктің болуы",
+        "Цензураның мүлдем болмауы",
+        "Сайлаудың шынайы, адал сайыс түрінде өткізілуі",
+        "Оппозициялық топтар жұмысына еркіндік берілуі",
+        "Биліктің халық бақылауында болуы"
+      ],
+      answer: 0,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q37",
+      q: "Этностың негізгі құрамды элементтерін көрсетіңіз.",
+      options: [
+        "Таптар, жіктер, топтар",
+        "Қабат, нәсіл, ұжым",
+        "Отбасы, мемлекет, партия",
+        "Тайпа, ұлыс, ұлт"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q38",
+      q: "К. Маркс ілімінің негізі қандай?",
+      options: [
+        "Экономикалық және әлеуметтік детерминизм",
+        "Құрылымдық функционализм",
+        "Символикалық интеракция",
+        "Позитивизм және қоғам дамуының үш саты заңы",
+        "Символикалық интеракционизм және инструментализм"
+      ],
+      answer: 0,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q39",
+      q: "Қоғамның саяси жүйесі дегеніміз не?",
+      options: [
+        "Саяси билікке қол жеткізу тәсілі",
+        "Әртүрлі қоғамдық немесе саяси ұйымдардың саяси билікке ұмтылуының заңдылықтары мен тәсілдері",
+        "Мемлекет пен саяси институттар арасындағы қатынастардың даму динамикасы мен олардың қоғам дамуына ықпалын бақылау",
+        "Саяси режимдер мен мемлекетті басқару тәсілін зерттеу заңдылықтары",
+        "Билік жүргізіп, қоғамдық тұрақтылық пен тәртіпті қамтамасыз ететін әлеуметтік топтар мен саяси институттардың жиынтығы және өзара қатынастары"
+      ],
+      answer: 4,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q40",
+      q: "Әлеуметтік үрдістер дегеніміз не?",
+      options: [
+        "Қоғам өмірінде туындайтын әлеуметтік проблемалар және оларды шешу жолдары",
+        "Әлеуметтік шындық",
+        "Қоғамның жалпы даму тарихы",
+        "Тұтас жүйе ретіндегі қоғамның немесе оның жекелеген жүйелерінің күйінің үздіксіз өзгеріп отыруы",
+        "Қоғамдағы экономикалық және саяси үрдістердің даму жағдайы"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q41",
+      q: "Э.Дюркгейм пайымдауынша социология ғылымының басты зерттеу пәні болуы тиіс фактор?",
+      options: [
+        "әлеуметтанушылар мен позитивистердің зерттеу пәні әлеуметтік даму заңдылықтары және осы заңдылықтардан шығарылатын адамдар әрекетінің барлық салаларында пайдалы практикалық шешімдер болуы тиііс",
+        "әлеуметтану ғылымының басты зерттеу объектісі қоғамның тарихы, даму бағыты, болашағын зерттеу мәселелері болуы тиіс",
+        "әлеуметтану ғылымының зерттеу пәні әлеуметтік немесе корреляциялық әрекет, яғни басқа адамдардың әрекеттерімен сәйкес келетін, оларға бағдар ұстанған әрекет болуы тиіс",
+        "әлеуметтану ғылымының басты зерттеу объектісі әлемдік даму мен бейбітшілікті сақтау, ғаламдық мәселелер мен оларды шешу жолдары, қазіргі әлемдік билікті бөлісу, осы мақсаттағы күштер арасындағы қақтығыстар мен шиеленістерді шешу мәселелері болуы тиіс",
+        "қоғам туралы ғылымның басты пәні нормалардан, заңдардан, құндылықтардан, идеялардан, қоғамдық институттардан және ұйымдардан тұратын әлеуметтік фактілер болуы тиіс."
+      ],
+      answer: 4,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q42",
+      q: "Қоғам мүшелеріне мәртебесі мен әлеуметтік жағдайын өзгертуге мүмкіндік беретін әлеуметтік құрылым қандай?",
+      options: [
+        "Жабық стратификациялық жүйе",
+        "Касталық жүйе",
+        "Сословиелік жүйе",
+        "Ашық стратификациялық жүйе",
+        "Төменгі сословиелік жүйе"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q43",
+      q: "Демократиялық тәртіптің басты белгілерінің бірі қандай?",
+      options: [
+        "Саяси биліктің бір партияның қолына шоғырлануы",
+        "Адал, шынайы сайыс арқылы жүйелі түрде өткізілетін сайлау",
+        "Саяси плюрализмге жол берілмеуі",
+        "Тек бір идеологияның үстемдігі",
+        "Сайлауға бір партияның ғана қатысуы"
+      ],
+      answer: 1,
+      topic: "Саясаттану"
+    },
+    // v3 unique: q44-q58
+    {
+      uid: "q44",
+      q: "«Қоғамда белгілі бір әлеуметтік тәртіп болуы керек. Ал бұл тәртіпті қамтамасыз ететін мораль , құқық, дін, мәдениет, саясат пен ғылым сияқты құндылықтар жиынтығы. Осы құндылықтардың бір бірімен келісімде, ортақ мақсатқа жету жолында әрекет етуі – қоғамдағы басты фундаменталдық интегративті принцип болып табылады». Тұжырым қандай социологиялық теорияға сәйкес?",
+      options: [
+        "позитивизм және қоғам дамуының 3 саты заңы",
+        "символикалық интеракция",
+        "экономикалық және әлеуметтік детерминизм",
+        "құрылымдық функционализм",
+        "символикалық интеракционизм және инструментализм"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q45",
+      q: "Адам тегінің нақты өкілі, жеке адам?",
+      options: [
+        "агент",
+        "индивид",
+        "адам",
+        "индивидуалдық"
+      ],
+      answer: 1,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q46",
+      q: "Билікті белгілі бір кұралдарды, амалдарды (зорлық-зомбылық, күштеу сияқты шараларды) пайдалану, қолдану мүмкіндігі деп түсіндіретін анықтама - ...",
+      options: [
+        "Телеологиялық анықтама",
+        "Конфликтілік анықтама",
+        "Бихевиористік анықтама",
+        "Инструменталистік анықтама",
+        "Идеологиялық анықтама"
+      ],
+      answer: 3,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q47",
+      q: "Қоғамның революциялық жолмен дамуын негіздеген ойшыл?",
+      options: [
+        "П.Сорокин",
+        "М.Вебер",
+        "Д.Рикардо",
+        "К.Маркс",
+        "А.Бебель"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q48",
+      q: "«Социология» терминін алғаш қолданған ғалым?",
+      options: [
+        "И.Кант",
+        "Аристотель",
+        "К.Маркс",
+        "О.Конт",
+        "Н.Макиавелли"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q49",
+      q: "«Социология» терминінің қазақша мағынасы?",
+      options: [
+        "қоғам және адам дамуы туралы ілім",
+        "қоғамдағы қақтығыстарды зерттейтін ғылым",
+        "социум, яғни қоғам туралы ілім",
+        "қоғамның дамуы жайлы ілім",
+        "қоғамның стратификациясын зерттейтін ғылым"
+      ],
+      answer: 2,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q50",
+      q: "Әлеуметтік мобильдік – бұл:",
+      options: [
+        "қоғамның ашықтық деңгейінің өзгеруі",
+        "жеке адамның немесе топтың әлеуметтік мәртебесі немесе статусының өзгермеуі",
+        "діни және наным сенімдік бағыттардың өзгеруі",
+        "мамандықтың, кәсіптің өзгеруі",
+        "жеке адамның немесе топтың әлеуметтік мәртебесінің немесе статусының өзгеруі"
+      ],
+      answer: 4,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q51",
+      q: "О. Конттың «3 саты заңы» не туралы ?",
+      options: [
+        "қоғамның саяси жүйесінің даму сатылары туралы",
+        "адамзат танымының тарихи дамуы туралы",
+        "экономиканың даму сатылары туралы",
+        "әлеуметтік теңсіздік себептері туралы"
+      ],
+      answer: 1,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q52",
+      q: "Қоршаған обьективті әлем және ондағы болып жатқан барлық құбылыстар мен процестер, дамулар, оқиғалар, өзгерістер, проблемалар:",
+      options: [
+        "әлеуметтік әрекет",
+        "әлеуметтік шынайылық",
+        "әлеуметтік байланыстар",
+        "әлеуметтік жүйе",
+        "әлеуметтік құрылым"
+      ],
+      answer: 1,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q53",
+      q: "Неке – бұл …….",
+      options: [
+        "отбасының беріктік, тұрақтылық және бала табу, ұрпақ өсіру проблемасы",
+        "дұрыс жауап берілмеген",
+        "әйел мен ердің өзін және отбасын қамтамасыз ету жолындағы қажырлы еңбектері",
+        "әйел және ер адам арасындағы табиғи қажеттілік, олардың қатынастарын, өзара құқықтары мен міндеттерін заңды тұрғыда бекітетін әлеуметтік институт",
+        "ерлі-зайыптылардың туыстарымен көпжақты қатынастары"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q54",
+      q: "Мемлекеттен тәуелсіз, ерікті түрде құрылған қоғамдық ұйымдар, бірлестіктер, қозғалыстар мен жеке азаматтардың өзара әрекеттесу жүйесі. Бұл қоғамда адамдар өз мүдделерін білдіріп, мемлекетке бақылау жасап, қоғамдық мәселелерді өздігінен шешуге қатыса алады.",
+      options: [
+        "құқықтық мемлекет",
+        "азаматтық қоғам",
+        "конституциялық және абсолютті монархия",
+        "парламенттік және президенттік республика",
+        "әлеуметтік мемлекет"
+      ],
+      answer: 1,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q55",
+      q: "Нарықтық экономиканы сақтай отырып, реформалар арқылы әлеуметтік әділеттілікке жетуді көздейтін идеология:",
+      options: [
+        "консерватизм",
+        "либерализм",
+        "анархизм",
+        "коммунизм",
+        "социал-демократия"
+      ],
+      answer: 4,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q56",
+      q: "Социология ғылымының негізін салған ойшыл?",
+      options: [
+        "О.Конт",
+        "Аристотель",
+        "Н.Макиавелли",
+        "И.Кант",
+        "К.Маркс"
+      ],
+      answer: 0,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q57",
+      q: "Қоғамды басқару, билікті ұйымдастыру және қоғамдық мүдделерді үйлестіру саласындағы қызметтің ерекше түрі. Басқаша айтқанда, билікке ие болу, оны сақтау және пайдалану арқылы қоғам дамуын реттеу процесі?",
+      options: [
+        "саяси жүйе",
+        "саяси режим",
+        "саясат",
+        "саяси билік",
+        "саяси идеология"
+      ],
+      answer: 2,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q58",
+      q: "Саясаттану ғылымының басты зерттеу объектісі?",
+      options: [
+        "қоғамның экономикалық, мәдени және әлеуметтік салаларының арақатынасы",
+        "саяси режим және саяси идеология",
+        "сайлау және сайлау жүйелері",
+        "қоғамның саяси жүйесі мен өмірі",
+        "демократия, құқықтық мемлекет және азаматтық қоғам"
+      ],
+      answer: 3,
+      topic: "Саясаттану"
+    },
+    // v4 unique: q59-q67
+    {
+      uid: "q59",
+      q: "Еркін кәсіпкерлік қағидаларына, өндіріс құралдарына меншіктің әр түрлі формаларына, нарықтағы бағаға, кәсіпкерлік субъектілері арасындағы шарттық қатынастарға, субъектілердің экономикалық қызметіне мемлекеттің шектеулі араласуына негізделген экономикалық жүйе қалай аталады?",
+      options: [
+        "жоспарлы экономика",
+        "аралас экономика",
+        "гибридті экономика",
+        "нарықтық экономика",
+        "дәстүрлі экономика"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q60",
+      q: "Ұлт адамдардың тарихи қауымдастығы ретінде қай кезеңде қалыптасты?",
+      options: [
+        "антикалық дәуірде",
+        "социализмде",
+        "капитализмде",
+        "капиталдың алғашқы қорлану кезеңінде",
+        "құл иеленушілік қоғамдық құрылыста"
+      ],
+      answer: 2,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q61",
+      q: "Азаматтардың құқықтары мен бостандықтарын қамтамасыз ететін, билік тармақтарының бөлінуіне және заң үстемдігіне, оппозициялық күштердің әрекет етуіне негізделген саяси жүйе?",
+      options: [
+        "Демократия",
+        "Авторитаризм",
+        "Тоталитаризм",
+        "Фашизм"
+      ],
+      answer: 0,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q62",
+      q: "Бір идеологияның үстемдігі, бір партия немесе бір басшының абсолютті билігі, мемлекеттік бақылаудың жоғары болуы, экономиканы мемлекет толық басқаруы, қоғамды жаппай пропаганда арқылы басқару. Аталған сипаттама қандай саяси режимді сипаттайды?",
+      options: [
+        "Авторитаризм",
+        "Тоталитаризм",
+        "Либерализм",
+        "Демократия",
+        "Консерватизм"
+      ],
+      answer: 1,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q63",
+      q: "М.Вебердің анықтамасы бойынша, қоғамдағы саяси үстемдік – бұл:",
+      options: [
+        "зорлық-зомбылық арқылы",
+        "бір таптың екінші тапқа үстемдік жүргізуге деген ұмтылысы",
+        "қатаң заң арқылы мәжбүрлеу",
+        "демократиялық қоғам орнату",
+        "билікті ұйымдастыру түрі"
+      ],
+      answer: 1,
+      topic: "Саясаттану"
+    },
+    {
+      uid: "q64",
+      q: "«Әлеуметтік мобильдік» терминін әлеуметтануға енгізген кім?",
+      options: [
+        "А. Турэн",
+        "Л.Уолнер",
+        "Р.Дарендорф",
+        "П.Сорокин",
+        "Б. Барбер"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q65",
+      q: "………. – бұл белгілі бір жыныс иесіне тән мінез-құлық пен сезімдер, сондай-ақ дәстүрлер мен мәдениетке тәуелді нормалар жиынтығы.",
+      options: [
+        "гендерлік біртұтастық",
+        "гендерлік дискриминация",
+        "жауаптардың барлығы дұрыс",
+        "гендерлік рөлдер",
+        "гендерлік теңсіздік"
+      ],
+      answer: 3,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q66",
+      q: "Өндіріс құралдарына жеке және корпоративті, сондай-ақ қоғамдық немесе мемлекеттік меншікті қамтитын экономикалық жүйе?",
+      options: [
+        "дәстүрлі экономика",
+        "аралас экономика",
+        "нарықтық экономика",
+        "жаһандық экономика",
+        "жоспарлы экономика"
+      ],
+      answer: 1,
+      topic: "Әлеуметтану"
+    },
+    {
+      uid: "q67",
+      q: "Нақты саяси билік парламент пен үкіметтің қолында болатын , билеушінің өкілеттіктерін конституция мен заңдар шектейтін мемлекеттік басқару формасы?",
+      options: [
+        "Парламенттік республика",
+        "Президенттік республика",
+        "Абсолютті монархия",
+        "Аралас республика",
+        "Парламенттік монархия"
+      ],
+      answer: 0,
+      topic: "Саясаттану"
+    }
+  ],
+
+  variants: {
+    v1: [
+      {
+        uid: "q01",
+        q: "Әлеуметтік құрылым – бұл:",
+        options: [
+          "нақты өмір сүретін, эмпирикалық есепке алынған жеке адамдардың жиынтығы",
+          "қарама – қарсы мақсаттар, көзқарастар мен пікірлердің қақтығысуы",
+          "әлеуметтік құрылымдағы элементтердің тұрақты байланысы",
+          "әлеуметтік байланыстарды құрайтын элементтердің қақтығысуы",
+          "әлеуметтік байланыстар"
+        ],
+        answer: 2,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q02",
+        q: "............ қоғамдық еңбек бөлінісінен, адамдардың кәсіби мамандану дәрежесінен, еңбекақысының мөлшерінен, тұрмыс жағдайынан т.б. туындайды.",
+        options: [
+          "психологиялық теңсіздік",
+          "материалдық теңсіздік",
+          "табиғи теңсіздік",
+          "саяси теңсіздік",
+          "әлеуметтік теңсіздік"
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q03",
+        q: "Әлеуметтанудағы алғашқы бағыт:",
+        options: [
+          "интернационализм",
+          "марксизм",
+          "идеализм",
+          "позитивизм",
+          "материализм"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q04",
+        q: "”Социализация“ термині:",
+        options: [
+          "қандай да бір әлеуметтік рөлді ойнау",
+          "қоғамдағы индивидаралық қарым-қатынас нормалары",
+          "адамның туа біткен сапаларын өзгерту",
+          "индивидтің әлеуметтік белсенділігі",
+          "индивидтің әлеуметтік нормалар мен құндылықтарды, мінез-қылық үлгілерін меңгеру процесі"
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q05",
+        q: "Қандай да бір саяси күштердің өз мақсаттарына жету үшін дін атынан мемлекетке қарсы жасалған немесе бағытталған күресі, адамдардың дінге деген құрметі мен сенімін өз мақсаттарына кеңінен пайдалану",
+        options: [
+          "джихад",
+          "діни революция",
+          "діни фанатизм",
+          "діни экстремизм мен терроризм",
+          "реформация"
+        ],
+        answer: 3,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q06",
+        q: "\"Саясат\" ұғымының мәні:",
+        options: [
+          "мемлекеттік және қоғамдық істерді басқару өнері",
+          "халық билігі",
+          "шексіз билік жүргізу өнері",
+          "саяси билікті жүргізу және ұстап тұру өнері",
+          "көсем билігі"
+        ],
+        answer: 0,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q07",
+        q: "Әлеуметтік жүйенің жеке құрылымдық бөліктерін (мысалы, әлеуметтік топтар социологиясы, тұлға социологиясы, білім социологиясы, отбасы социологиясы т.б.) олардың арасындағы өзарәрекеттесулер мен заңдылықтарды, сондай – ақ интеракцияны зерттейтін социология бөлімі?",
+        options: [
+          "стратификация",
+          "позитивизм",
+          "макросоциология",
+          "микросоциология"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q08",
+        q: "Қоғам дегеніміз не?",
+        options: [
+          "әртүрлі тарихи және табиғи жағдайларға тәуелділігіне байланысты қоғамның ұйымдасу деңгейі",
+          "қоғамды өз идеалдарына сәйкес құруға ұмтылу жолында біріккен адамдар жиынтығы",
+          "қоғамның әлеуметтік құрылымы және ондағы әлеуметтік теңсіздік, осы теңсіздік негізінде әлеуметтік жікке немесе тапқа бөлінушілік",
+          "өздерінің қажеттіліктерін қанағаттандыру мақсатындағы адамдардың өзара байланыс пен өзара әрекетінің қалыптасқан формаларының тарихи бірлестігі",
+          "бір аймақты мекендеген, бір тілде сөйлейтін, бір мемлекетте өмір сүретін адамдардың жиынтығы"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q09",
+        q: "Қоғамның негізгі даму жолдары қандай?",
+        options: [
+          "революциялық",
+          "революциялық және эволюциялық үйлесімділігі",
+          "эволюциялық",
+          "әлеуметтік қақтығыстар мен революциялар ауысуы",
+          "реформалық және идеологиялықтың үйлесімділігі"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q10",
+        q: "Әлеуметтік норма дегенді қалай түсінесіз?",
+        options: [
+          "әлеуметтік көрсеткіштердің регламентивті мәні",
+          "қоғамдағы діни ережелер жиынтығы",
+          "құқық негіздері",
+          "қызметтік-кәсіби инструкция",
+          "қоғамдағы мінез-қылық үлгілері жиынтығы"
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q11",
+        q: "Қоғамды басқару мақсатында адамдардың, топтардың немесе ұйымдардың өз еркін басқа адамдарға жүргізу қабілеті мен мүмкіндігі. Басқаша айтқанда, мемлекет пен саяси институттар арқылы қоғамға міндетті шешімдер қабылдап, оны орындауды қамтамасыз ету құқығы мен күші.",
+        options: [
+          "саяси идеология",
+          "саяси режим",
+          "саяси жүйе",
+          "саяси билік",
+          "саясат"
+        ],
+        answer: 3,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q12",
+        q: "Қоғамдық келісім шарт теориясын жасаған кім?",
+        options: [
+          "Ж.Ж.Руссо",
+          "Ф.Энгельс",
+          "Т.Гоббс",
+          "А.Смит",
+          "О.Конт"
+        ],
+        answer: 0,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q13",
+        q: "Экономика әлеуметтік институт ретінде қандай қатынастарды реттейді?",
+        options: [
+          "Рухани қатынастарды",
+          "Өндіріс, бөлу, айырбастау және тұтыну қатынастарын",
+          "Сауда-саттық қатынастарын",
+          "Саяси қатынастарды"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q14",
+        q: "Басқару формасына қарай мемлекет қалай бөлінеді?",
+        options: [
+          "абсолютті және конституциялық монархия",
+          "монархия және республика",
+          "президенттік және парлементтік республика",
+          "демократия және тоталитаризм, авторитаризм",
+          "унитарлы, федеративті, конфедеративті"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q15",
+        q: "Қоғамның барлық әлеуметтік құрылымындағы түбегейлі, сапалы төңкерістер?",
+        options: [
+          "әлеуметтік прогресс",
+          "әлеуметтік стратификация",
+          "әлеуметтік идеология",
+          "әлеуметтік революция",
+          "әлеуметтік регресс"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q16",
+        q: "Гуманистік бағыттағы әлеуметтік нормалар, құндылықтар, рөлдер, наным-сенімдер, әдет-ғұрыптар мен мінез-құлық стандарттары жүйесін қамтитын маңызды әлеуметтік институт?",
+        options: [
+          "ғылым",
+          "өркениет",
+          "мемлекет",
+          "саясат",
+          "дін"
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q17",
+        q: "Материалдық және әлеуметтік қажеттіліктерді қанағаттандыруға жеткілікті тұрақты табысы бар адамдардың әлеуметтік тобы?",
+        options: [
+          "төменгі тап",
+          "жоғары тап",
+          "құлдар",
+          "пролетариат",
+          "орта тап"
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q18",
+        q: "Діннің әлеуметтік институт ретіндегі негізгі қызметі қандай?",
+        options: [
+          "Қоғамның бөлінуіне ықпал ету",
+          "Қоғамды біріктіру және мінез-құлықты реттеу",
+          "Табиғи ресурстарды бөлу",
+          "Әлеуметтік бақылау"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q19",
+        q: "Әкімшілік- территориялық ұйымдасуына байланысты мемлекет қандай түрлерге бөлінеді?",
+        options: [
+          "демократия, тоталитаризм, авторитаризм",
+          "монархиялық және республикалық",
+          "демократиялық, федерациялық және конфедерациялық",
+          "унитарлы, федерациялық, конфедерациялық",
+          "либералды және консервативті, марксистік"
+        ],
+        answer: 3,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q20",
+        q: "Саяси идеология дегеніміз не?",
+        options: [
+          "мемлекеттік басқару органдарының жүйесі",
+          "әлеуметтік топтардың мүдделерін білдіретін саяси идеялар мен құндылықтар жүйесі",
+          "саяси билікті жүзеге асыру әдістерінің жиынтығы",
+          "мемлекеттен тәуелсіз, ерікті түрде құрылған қоғамдық ұйымдар, бірлестіктер, қозғалыстар мен жеке азаматтардың өзара әрекеттесу жүйесі",
+          "саяси жүйенің басты элементтерінің әрекеттесу жүйесі"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q21",
+        q: "Жеке адамның әлеуметтік жүйедегі нақты алатын орны?",
+        options: [
+          "әлеуметтік ролі",
+          "жеке адамның диспозициясы",
+          "әлеуметтік жағдайы",
+          "әлеуметтік мәртебесі",
+          "жеке басының тәуелсіздігі"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q22",
+        q: "Қоғамдық өндіріс жүйесінде алатын орны мен өндіріс құрал – жабдықтарына қатынасына қарай және қоғамдық байлықтан алатын үлесінің көлемі мен сол үлесті алудын әдісіне байланысты жіктелетін адамдардың үлкен тобы?",
+        options: [
+          "негізгі тап",
+          "сословие",
+          "пролетариат",
+          "тап",
+          "каста"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q23",
+        q: "Жеке адамның қиындықтарын аса маңызды қоғамдық проблема, жалпыға ортақ проблема деп түсіну?",
+        options: [
+          "жаһандық мәселе",
+          "қоғамдық мәселе",
+          "әлеуметтік мінез-құлық",
+          "әлеуметтік қиял"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q24",
+        q: "Референдум – бұл:",
+        options: [
+          "территория шекарасын өзгерту үшін дауысқа салуы",
+          "саяси партияның үміткерін сайлауы",
+          "мемлекет үшін маңызды шешім қабылдауда жалпы ұлттық дауысқа салуы",
+          "азаматтықты алу мәселесі бойынша дауысқа салу",
+          "бизнесменді сайлау"
+        ],
+        answer: 2,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q25",
+        q: "Басқаның өмір сүру салтына, мінез-құлқына, салт-дәстүрлеріне идея, сенімдеріне төзімділік көрсету:",
+        options: [
+          "толерантность",
+          "конформизм",
+          "социализация",
+          "эмпатия",
+          "адаптация"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      }
+    ],
+
+    v2: [
+      {
+        uid: "q24",
+        q: "Референдум дегеніміз не?",
+        options: [
+          "Мемлекет үшін маңызды шешім қабылдау мақсатында жалпыхалықтық дауыс беру",
+          "Азаматтық алу мәселесі бойынша дауыс беру",
+          "Мемлекет басшысын, заң шығарушы және атқарушы билік өкілдерін сайлау",
+          "Тек аумақ шекарасын өзгерту үшін дауыс беру"
+        ],
+        answer: 0,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q26",
+        q: "П. А. Сорокин қай тұжырымдаманың авторы болып саналады?",
+        options: [
+          "Қоғамның мәдени-тарихи типтері теориясы",
+          "Диалектикалық материализм",
+          "Субъективтік идеализм",
+          "Әлеуметтік стратификация мен мобильділік",
+          "Тарихи материализм"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q27",
+        q: "Әлеуметтану ғылымына арналған алғашқы ғылыми еңбек қайсы?",
+        options: [
+          "Н. Макиавелли «Государь»",
+          "К. Маркс «Капитал»",
+          "Аристотель «Саясат»",
+          "Ф. Энгельс «Отбасы, жеке меншік және мемлекеттің шығуы»",
+          "О. Конт «Позитивтік философия курсы»"
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q28",
+        q: "Мемлекеттегі жоғары билік мұрагерлік арқылы берілетін басқару формасы қандай?",
+        options: [
+          "Аралас республика",
+          "Президенттік республика",
+          "Республика",
+          "Парламенттік республика",
+          "Монархия"
+        ],
+        answer: 4,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q29",
+        q: "Билікті белгілі бір мақсатқа, белгіленген нәтижеге жету мүмкіндігі деп түсіндіретін анықтама қайсы?",
+        options: [
+          "Инструменталистік анықтама",
+          "Телеологиялық анықтама",
+          "Бихевиористік анықтама",
+          "Структуралистік анықтама"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q30",
+        q: "Бюрократияның дамуын тарихи процестің жағымды болашағы ретінде дәлелдеген әлеуметтанушы кім?",
+        options: [
+          "А. Голднер",
+          "М. Вебер",
+          "Т. Парсонс",
+          "А. Пригожин",
+          "А. Ядов"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q31",
+        q: "Қоғамдағы билікті ұйымдастыруға, оны жүзеге асыруға және саяси қатынастарды реттеуге арналған институттар, нормалар, ұйымдар мен процестер жиынтығы қалай аталады?",
+        options: [
+          "Саяси идеология",
+          "Саяси билік",
+          "Саяси режим",
+          "Саяси жүйе"
+        ],
+        answer: 3,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q32",
+        q: "Құқықтық мемлекет құрудың негізгі принципін көрсетіңіз.",
+        options: [
+          "Азаматтардың жеке мүлкіне қол сұқпау",
+          "Үкімет пен жеке адамның тең жауапкершілігі",
+          "Бұқараны саясатқа араластыру",
+          "Заңның демократиялылығы, оның үстемдік құруы"
+        ],
+        answer: 3,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q33",
+        q: "Қоғаммен тығыз байланыста қалыптасқан адамның әлеуметтік өмірінің мәнді жақтарын сипаттайтын ұғым қандай?",
+        options: [
+          "Тұлға",
+          "Индивид",
+          "Адам",
+          "Индивидуалдылық",
+          "Шебер адам"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q18",
+        q: "Діннің әлеуметтік институт ретіндегі негізгі қызметі қандай?",
+        options: [
+          "Әлеуметтік бақылау",
+          "Қоғамның бөлінуіне ықпал ету",
+          "Табиғи ресурстарды бөлу",
+          "Қоғамды біріктіру және мінез-құлықты реттеу"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q34",
+        q: "Қай басқару формасында монархтың билігі шектеулі, заңдарды парламент қабылдайды, ал үкімет парламенттік көпшілік негізінде құрылып, парламентке есеп береді?",
+        options: [
+          "Парламенттік республикада",
+          "Президенттік республикада",
+          "Демократиялық қоғамда",
+          "Абсолютті монархияда",
+          "Парламенттік монархияда"
+        ],
+        answer: 4,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q35",
+        q: "Саяси институттарға не жатады?",
+        options: [
+          "Мемлекет, саяси партиялар, кәсіподақтар, діни және мәдени, құқықтық мекемелер, саяси режимдер, саяси идеология",
+          "Мемлекет, саяси партиялар, қоғамдық-саяси ұйымдар мен қозғалыстар, сайлау институттары",
+          "Барлық мемлекеттік және мемлекеттік емес ұйымдар мен қозғалыстар, халықаралық ұйымдар мен қозғалыстар",
+          "Құқық қорғау органдары, ұлттық қауіпсіздік комитеттері, әскери институттар"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q36",
+        q: "Авторитаризмнің тоталитаризмнен басты айырмашылығы қандай?",
+        options: [
+          "Саясаттан басқа салаларда салыстырмалы еркіндіктің болуы",
+          "Цензураның мүлдем болмауы",
+          "Сайлаудың шынайы, адал сайыс түрінде өткізілуі",
+          "Оппозициялық топтар жұмысына еркіндік берілуі",
+          "Биліктің халық бақылауында болуы"
+        ],
+        answer: 0,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q23",
+        q: "Жеке адамның қиындықтарын аса маңызды, жалпыға ортақ қоғамдық проблема деп түсіну қабілеті қалай аталады?",
+        options: [
+          "Қоғамдық мәселе",
+          "Жаһандық мәселе",
+          "Әлеуметтік қиял",
+          "Әлеуметтік мінез-құлық"
+        ],
+        answer: 2,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q37",
+        q: "Этностың негізгі құрамды элементтерін көрсетіңіз.",
+        options: [
+          "Таптар, жіктер, топтар",
+          "Қабат, нәсіл, ұжым",
+          "Отбасы, мемлекет, партия",
+          "Тайпа, ұлыс, ұлт"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q38",
+        q: "К. Маркс ілімінің негізі қандай?",
+        options: [
+          "Экономикалық және әлеуметтік детерминизм",
+          "Құрылымдық функционализм",
+          "Символикалық интеракция",
+          "Позитивизм және қоғам дамуының үш саты заңы",
+          "Символикалық интеракционизм және инструментализм"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q21",
+        q: "Жеке адамның әлеуметтік жүйедегі нақты алатын орны қалай аталады?",
+        options: [
+          "Әлеуметтік мәртебесі",
+          "Жеке адамның диспозициясы",
+          "Әлеуметтік жағдайы",
+          "Жеке басының тәуелсіздігі",
+          "Әлеуметтік рөлі"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q22",
+        q: "Қоғамдық өндіріс жүйесіндегі орнына, өндіріс құралдарына қатынасына, қоғамдық байлықтан алатын үлесінің көлемі мен оны алу әдісіне қарай жіктелетін адамдардың үлкен тобы қалай аталады?",
+        options: [
+          "Тап",
+          "Пролетариат",
+          "Негізгі тап",
+          "Сословие",
+          "Каста"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q39",
+        q: "Қоғамның саяси жүйесі дегеніміз не?",
+        options: [
+          "Саяси билікке қол жеткізу тәсілі",
+          "Әртүрлі қоғамдық немесе саяси ұйымдардың саяси билікке ұмтылуының заңдылықтары мен тәсілдері",
+          "Мемлекет пен саяси институттар арасындағы қатынастардың даму динамикасы мен олардың қоғам дамуына ықпалын бақылау",
+          "Саяси режимдер мен мемлекетті басқару тәсілін зерттеу заңдылықтары",
+          "Билік жүргізіп, қоғамдық тұрақтылық пен тәртіпті қамтамасыз ететін әлеуметтік топтар мен саяси институттардың жиынтығы және өзара қатынастары"
+        ],
+        answer: 4,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q40",
+        q: "Әлеуметтік үрдістер дегеніміз не?",
+        options: [
+          "Қоғам өмірінде туындайтын әлеуметтік проблемалар және оларды шешу жолдары",
+          "Әлеуметтік шындық",
+          "Қоғамның жалпы даму тарихы",
+          "Тұтас жүйе ретіндегі қоғамның немесе оның жекелеген жүйелерінің күйінің үздіксіз өзгеріп отыруы",
+          "Қоғамдағы экономикалық және саяси үрдістердің даму жағдайы"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q41",
+        q: "Э. Дюркгеймнің пайымдауынша, әлеуметтану ғылымының басты зерттеу пәні не болуы тиіс?",
+        options: [
+          "Әлемдік даму, бейбітшілікті сақтау, ғаламдық мәселелер, билікті бөлісу және қақтығыстарды шешу жолдары",
+          "Нормалардан, заңдардан, құндылықтардан, идеялардан, қоғамдық институттар мен ұйымдардан тұратын әлеуметтік фактілер",
+          "Басқа адамдардың әрекеттеріне бағдарланған әлеуметтік әрекет",
+          "Қоғамның тарихы, даму бағыты мен болашағы"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q08",
+        q: "Қоғам дегеніміз не?",
+        options: [
+          "Қоғамның әлеуметтік құрылымы, ондағы әлеуметтік теңсіздік және соның негізінде жікке немесе тапқа бөліну",
+          "Адамдардың қажеттіліктерін қанағаттандыру үшін қалыптасқан өзара байланыс пен әрекет формаларының тарихи бірлестігі",
+          "Тарихи және табиғи жағдайларға байланысты қоғамның ұйымдасу деңгейі",
+          "Бір аймақты мекендеген, бір тілде сөйлейтін, бір мемлекетте өмір сүретін адамдардың жиынтығы"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q14",
+        q: "Басқару формасына қарай мемлекет қалай бөлінеді?",
+        options: [
+          "Президенттік және парламенттік республика",
+          "Монархия және республика",
+          "Демократия, тоталитаризм, авторитаризм",
+          "Унитарлы, федеративті, конфедеративті"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q42",
+        q: "Қоғам мүшелеріне мәртебесі мен әлеуметтік жағдайын өзгертуге мүмкіндік беретін әлеуметтік құрылым қандай?",
+        options: [
+          "Жабық стратификациялық жүйе",
+          "Касталық жүйе",
+          "Сословиелік жүйе",
+          "Ашық стратификациялық жүйе",
+          "Төменгі сословиелік жүйе"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q43",
+        q: "Демократиялық тәртіптің басты белгілерінің бірі қандай?",
+        options: [
+          "Саяси биліктің бір партияның қолына шоғырлануы",
+          "Адал, шынайы сайыс арқылы жүйелі түрде өткізілетін сайлау",
+          "Саяси плюрализмге жол берілмеуі",
+          "Тек бір идеологияның үстемдігі",
+          "Сайлауға бір партияның ғана қатысуы"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      }
+    ],
+
+    v3: [
+      {
+        uid: "q14",
+        q: "Басқару формасына қарай мемлекет қалай бөлінеді?",
+        options: [
+          "монархия және республика",
+          "унитарлы, федеративті, конфедеративті",
+          "абсолютті және конституциялық монархия",
+          "президенттік және парлементтік республика",
+          "демократия және тоталитаризм, авторитаризм"
+        ],
+        answer: 0,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q41",
+        q: "Э.Дюркгейм пайымдауынша социология ғылымының басты зерттеу пәні болуы тиіс фактор?",
+        options: [
+          "әлеуметтанушылар мен позитивистердің зерттеу пәні әлеуметтік даму заңдылықтары және осы заңдылықтардан шығарылатын адамдар әрекетінің барлық салаларында пайдалы практикалық шешімдер болуы тиііс",
+          "әлеуметтану ғылымының басты зерттеу объектісі қоғамның тарихы, даму бағыты, болашағын зерттеу мәселелері болуы тиіс",
+          "әлеуметтану ғылымының зерттеу пәні әлеуметтік немесе корреляциялық әрекет, яғни басқа адамдардың әрекеттерімен сәйкес келетін, оларға бағдар ұстанған әрекет болуы тиіс",
+          "әлеуметтану ғылымының басты зерттеу объектісі әлемдік даму мен бейбітшілікті сақтау, ғаламдық мәселелер мен оларды шешу жолдары, қазіргі әлемдік билікті бөлісу, осы мақсаттағы күштер арасындағы қақтығыстар мен шиеленістерді шешу мәселелері болуы тиіс",
+          "қоғам туралы ғылымның басты пәні нормалардан, заңдардан, құндылықтардан, идеялардан, қоғамдық институттардан және ұйымдардан тұратын әлеуметтік фактілер болуы тиіс."
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q44",
+        q: "«Қоғамда белгілі бір әлеуметтік тәртіп болуы керек. Ал бұл тәртіпті қамтамасыз ететін мораль , құқық, дін, мәдениет, саясат пен ғылым сияқты құндылықтар жиынтығы. Осы құндылықтардың бір бірімен келісімде, ортақ мақсатқа жету жолында әрекет етуі – қоғамдағы басты фундаменталдық интегративті принцип болып табылады». Тұжырым қандай социологиялық теорияға сәйкес?",
+        options: [
+          "позитивизм және қоғам дамуының 3 саты заңы",
+          "символикалық интеракция",
+          "экономикалық және әлеуметтік детерминизм",
+          "құрылымдық функционализм",
+          "символикалық интеракционизм және инструментализм"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q45",
+        q: "Адам тегінің нақты өкілі, жеке адам?",
+        options: [
+          "агент",
+          "индивид",
+          "адам",
+          "индивидуалдық"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q38",
+        q: "К. Маркс ілімінің негізі?",
+        options: [
+          "символикалық интеракционизм және инструментализм",
+          "позитивизм және қоғам дамуының 3 саты заңы",
+          "экономикалық және әлеуметтік детерминизм",
+          "құрылымдық функционализм",
+          "символикалық интеракция"
+        ],
+        answer: 2,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q08",
+        q: "Қоғам дегеніміз не?",
+        options: [
+          "бір аймақты мекендеген, бір тілде сөйлейтін, бір мемлекетте өмір сүретін адамдардың жиынтығы",
+          "әртүрлі тарихи және табиғи жағдайларға тәуелділігіне байланысты қоғамның ұйымдасу деңгейі",
+          "өздерінің қажеттіліктерін қанағаттандыру мақсатындағы адамдардың өзара байланыс пен өзара әрекетінің қалыптасқан формаларының тарихи бірлестігі",
+          "қоғамды өз идеалдарына сәйкес құруға ұмтылу жолында біріккен адамдар жиынтығы",
+          "қоғамның әлеуметтік құрылымы және ондағы әлеуметтік теңсіздік, осы теңсіздік негізінде әлеуметтік жікке немесе тапқа бөлінушілік"
+        ],
+        answer: 2,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q46",
+        q: "Билікті белгілі бір кұралдарды, амалдарды (зорлық-зомбылық, күштеу сияқты шараларды) пайдалану, қолдану мүмкіндігі деп түсіндіретін анықтама - ...",
+        options: [
+          "Телеологиялық анықтама",
+          "Конфликтілік анықтама",
+          "Бихевиористік анықтама",
+          "Инструменталистік анықтама",
+          "Идеологиялық анықтама"
+        ],
+        answer: 3,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q47",
+        q: "Қоғамның революциялық жолмен дамуын негіздеген ойшыл?",
+        options: [
+          "П.Сорокин",
+          "М.Вебер",
+          "Д.Рикардо",
+          "К.Маркс",
+          "А.Бебель"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q25",
+        q: "Басқаның өмір сүру салтына, мінез-құлқына, салт-дәстүрлеріне идея, сенімдеріне төзімділік көрсету:",
+        options: [
+          "толерантность",
+          "социализация",
+          "адаптация",
+          "конформизм",
+          "эмпатия"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q48",
+        q: "«Социология» терминін алғаш қолданған ғалым?",
+        options: [
+          "И.Кант",
+          "Аристотель",
+          "К.Маркс",
+          "О.Конт",
+          "Н.Макиавелли"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q49",
+        q: "«Социология» терминінің қазақша мағынасы?",
+        options: [
+          "қоғам және адам дамуы туралы ілім",
+          "қоғамдағы қақтығыстарды зерттейтін ғылым",
+          "социум, яғни қоғам туралы ілім",
+          "қоғамның дамуы жайлы ілім",
+          "қоғамның стратификациясын зерттейтін ғылым"
+        ],
+        answer: 2,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q18",
+        q: "Діннің әлеуметтік институт ретіндегі негізгі қызметі қандай?",
+        options: [
+          "Қоғамды біріктіру және мінез-құлықты реттеу",
+          "Қоғамның бөлінуіне ықпал ету",
+          "Әлеуметтік бақылау",
+          "Табиғи ресурстарды бөлу"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q07",
+        q: "Әлеуметтік жүйенің жеке құрылымдық бөліктерін (мысалы, әлеуметтік топтар социологиясы, тұлға социологиясы, білім социологиясы, отбасы социологиясы т.б.) олардың арасындағы өзарәрекеттесулер мен заңдылықтарды, сондай – ақ интеракцияны зерттейтін социология бөлімі?",
+        options: [
+          "микросоциология",
+          "макросоциология",
+          "стратификация",
+          "позитивизм"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q50",
+        q: "Әлеуметтік мобильдік – бұл:",
+        options: [
+          "қоғамның ашықтық деңгейінің өзгеруі",
+          "жеке адамның немесе топтың әлеуметтік мәртебесі немесе статусының өзгермеуі",
+          "діни және наным сенімдік бағыттардың өзгеруі",
+          "мамандықтың, кәсіптің өзгеруі",
+          "жеке адамның немесе топтың әлеуметтік мәртебесінің немесе статусының өзгеруі"
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q51",
+        q: "О. Конттың «3 саты заңы» не туралы ?",
+        options: [
+          "қоғамның саяси жүйесінің даму сатылары туралы",
+          "адамзат танымының тарихи дамуы туралы",
+          "экономиканың даму сатылары туралы",
+          "әлеуметтік теңсіздік себептері туралы"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q52",
+        q: "Қоршаған обьективті әлем және ондағы болып жатқан барлық құбылыстар мен процестер, дамулар, оқиғалар, өзгерістер, проблемалар:",
+        options: [
+          "әлеуметтік әрекет",
+          "әлеуметтік шынайылық",
+          "әлеуметтік байланыстар",
+          "әлеуметтік жүйе",
+          "әлеуметтік құрылым"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q53",
+        q: "Неке – бұл …….",
+        options: [
+          "отбасының беріктік, тұрақтылық және бала табу, ұрпақ өсіру проблемасы",
+          "дұрыс жауап берілмеген",
+          "әйел мен ердің өзін және отбасын қамтамасыз ету жолындағы қажырлы еңбектері",
+          "әйел және ер адам арасындағы табиғи қажеттілік, олардың қатынастарын, өзара құқықтары мен міндеттерін заңды тұрғыда бекітетін әлеуметтік институт",
+          "ерлі-зайыптылардың туыстарымен көпжақты қатынастары"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q11",
+        q: "Қоғамды басқару мақсатында адамдардың, топтардың немесе ұйымдардың өз еркін басқа адамдарға жүргізу қабілеті мен мүмкіндігі. Басқаша айтқанда, мемлекет пен саяси институттар арқылы қоғамға міндетті шешімдер қабылдап, оны орындауды қамтамасыз ету құқығы мен күші.",
+        options: [
+          "саясат",
+          "саяси идеология",
+          "саяси билік",
+          "саяси режим",
+          "саяси жүйе"
+        ],
+        answer: 2,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q54",
+        q: "Мемлекеттен тәуелсіз, ерікті түрде құрылған қоғамдық ұйымдар, бірлестіктер, қозғалыстар мен жеке азаматтардың өзара әрекеттесу жүйесі. Бұл қоғамда адамдар өз мүдделерін білдіріп, мемлекетке бақылау жасап, қоғамдық мәселелерді өздігінен шешуге қатыса алады.",
+        options: [
+          "құқықтық мемлекет",
+          "азаматтық қоғам",
+          "конституциялық және абсолютті монархия",
+          "парламенттік және президенттік республика",
+          "әлеуметтік мемлекет"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q33",
+        q: "Тек қана қоғамда өмір сүріп, қоғаммен тығыз байланыс-қатынастар негізінде қалыптасқан адамдардың мәні, оның әлеуметтік өмірінің мәнді жақтарын сипаттайтын көрсеткіш?",
+        options: [
+          "адам",
+          "тұлға",
+          "индивид",
+          "шебер адам",
+          "индивидуалдылық"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q55",
+        q: "Нарықтық экономиканы сақтай отырып, реформалар арқылы әлеуметтік әділеттілікке жетуді көздейтін идеология:",
+        options: [
+          "консерватизм",
+          "либерализм",
+          "анархизм",
+          "коммунизм",
+          "социал-демократия"
+        ],
+        answer: 4,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q56",
+        q: "Социология ғылымының негізін салған ойшыл?",
+        options: [
+          "О.Конт",
+          "Аристотель",
+          "Н.Макиавелли",
+          "И.Кант",
+          "К.Маркс"
+        ],
+        answer: 0,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q57",
+        q: "Қоғамды басқару, билікті ұйымдастыру және қоғамдық мүдделерді үйлестіру саласындағы қызметтің ерекше түрі. Басқаша айтқанда, билікке ие болу, оны сақтау және пайдалану арқылы қоғам дамуын реттеу процесі?",
+        options: [
+          "саяси жүйе",
+          "саяси режим",
+          "саясат",
+          "саяси билік",
+          "саяси идеология"
+        ],
+        answer: 2,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q58",
+        q: "Саясаттану ғылымының басты зерттеу объектісі?",
+        options: [
+          "қоғамның экономикалық, мәдени және әлеуметтік салаларының арақатынасы",
+          "саяси режим және саяси идеология",
+          "сайлау және сайлау жүйелері",
+          "қоғамның саяси жүйесі мен өмірі",
+          "демократия, құқықтық мемлекет және азаматтық қоғам"
+        ],
+        answer: 3,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q26",
+        q: "П.А.Сорокин қай тұжырымдаманың авторы болып саналады?",
+        options: [
+          "диалектикалық материализм",
+          "субъективтік идеализм",
+          "әлеуметтік стратификация мен мобилділік",
+          "тарихи материализм",
+          "қоғамның мәдени-тарихи типтік теориясы"
+        ],
+        answer: 2,
+        topic: "Әлеуметтану"
+      }
+    ],
+
+    v4: [
+      {
+        uid: "q54",
+        q: "Мемлекеттен тәуелсіз, ерікті түрде құрылған қоғамдық ұйымдар, бірлестіктер, қозғалыстар мен жеке азаматтардың өзара әрекеттесу жүйесі. Бұл қоғамда адамдар өз мүдделерін білдіріп, мемлекетке бақылау жасап, қоғамдық мәселелерді өздігінен шешуге қатыса алады.",
+        options: [
+          "азаматтық қоғам",
+          "конституциялық және абсолютті монархия",
+          "әлеуметтік мемлекет",
+          "парламенттік және президенттік республика",
+          "құқықтық мемлекет"
+        ],
+        answer: 0,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q29",
+        q: "Билікті белгілі бір мақсатка, белгілеген нәтижеге, қорытындыға жету мүмкіндігі деп түсіндіретін анықтама - ...",
+        options: [
+          "Бихевиористік анықтама",
+          "Структуралистік анықтама",
+          "Телеологиялық анықтама",
+          "Инструменталистік анықтама",
+          "Конфликтік анықтама"
+        ],
+        answer: 2,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q59",
+        q: "Еркін кәсіпкерлік қағидаларына, өндіріс құралдарына меншіктің әр түрлі формаларына, нарықтағы бағаға, кәсіпкерлік субъектілері арасындағы шарттық қатынастарға, субъектілердің экономикалық қызметіне мемлекеттің шектеулі араласуына негізделген экономикалық жүйе қалай аталады?",
+        options: [
+          "жоспарлы экономика",
+          "аралас экономика",
+          "гибридті экономика",
+          "нарықтық экономика",
+          "дәстүрлі экономика"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q60",
+        q: "Ұлт адамдардың тарихи қауымдастығы ретінде қай кезеңде қалыптасты?",
+        options: [
+          "антикалық дәуірде",
+          "социализмде",
+          "капитализмде",
+          "капиталдың алғашқы қорлану кезеңінде",
+          "құл иеленушілік қоғамдық құрылыста"
+        ],
+        answer: 2,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q61",
+        q: "Азаматтардың құқықтары мен бостандықтарын қамтамасыз ететін, билік тармақтарының бөлінуіне және заң үстемдігіне, оппозициялық күштердің әрекет етуіне негізделген саяси жүйе?",
+        options: [
+          "Демократия",
+          "Авторитаризм",
+          "Тоталитаризм",
+          "Фашизм"
+        ],
+        answer: 0,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q62",
+        q: "Бір идеологияның үстемдігі, бір партия немесе бір басшының абсолютті билігі, мемлекеттік бақылаудың жоғары болуы, экономиканы мемлекет толық басқаруы, қоғамды жаппай пропаганда арқылы басқару. Аталған сипаттама қандай саяси режимді сипаттайды?",
+        options: [
+          "Авторитаризм",
+          "Тоталитаризм",
+          "Либерализм",
+          "Демократия",
+          "Консерватизм"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q63",
+        q: "М.Вебердің анықтамасы бойынша, қоғамдағы саяси үстемдік – бұл:",
+        options: [
+          "зорлық-зомбылық арқылы",
+          "бір таптың екінші тапқа үстемдік жүргізуге деген ұмтылысы",
+          "қатаң заң арқылы мәжбүрлеу",
+          "демократиялық қоғам орнату",
+          "билікті ұйымдастыру түрі"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q43",
+        q: "Демократиялық тәртіптің басты белгілерінің бірі:",
+        options: [
+          "саяси плюрализмге жол берілмейді",
+          "тек бір идеологияның үстемдігі",
+          "адал, шынайы сайыс арқылы, жүйелі түрде өткізілетін сайлау",
+          "сайлауға бір партияның ғана қатысуы",
+          "саяси биліктің бір партияның қолына шоғырлануы"
+        ],
+        answer: 2,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q05",
+        q: "Қандай да бір саяси күштердің өз мақсаттарына жету үшін дін атынан мемлекетке қарсы жасалған немесе бағытталған күресі, адамдардың дінге деген құрметі мен сенімін өз мақсаттарына кеңінен пайдалану",
+        options: [
+          "діни революция",
+          "діни экстремизм мен терроризм",
+          "реформация",
+          "діни фанатизм",
+          "джихад"
+        ],
+        answer: 1,
+        topic: "Саясаттану"
+      },
+      {
+        uid: "q50",
+        q: "Әлеуметтік мобильдік – бұл:",
+        options: [
+          "қоғамның ашықтық деңгейінің өзгеруі",
+          "жеке адамның немесе топтың әлеуметтік мәртебесі немесе статусының өзгермеуі",
+          "діни және наным сенімдік бағыттардың өзгеруі",
+          "мамандықтың, кәсіптің өзгеруі",
+          "жеке адамның немесе топтың әлеуметтік мәртебесінің немесе статусының өзгеруі"
+        ],
+        answer: 4,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q64",
+        q: "«Әлеуметтік мобильдік» терминін әлеуметтануға енгізген кім?",
+        options: [
+          "А. Турэн",
+          "Л.Уолнер",
+          "Р.Дарендорф",
+          "П.Сорокин",
+          "Б. Барбер"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q65",
+        q: "………. – бұл белгілі бір жыныс иесіне тән мінез-құлық пен сезімдер, сондай-ақ дәстүрлер мен мәдениетке тәуелді нормалар жиынтығы.",
+        options: [
+          "гендерлік біртұтастық",
+          "гендерлік дискриминация",
+          "жауаптардың барлығы дұрыс",
+          "гендерлік рөлдер",
+          "гендерлік теңсіздік"
+        ],
+        answer: 3,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q66",
+        q: "Өндіріс құралдарына жеке және корпоративті, сондай-ақ қоғамдық немесе мемлекеттік меншікті қамтитын экономикалық жүйе?",
+        options: [
+          "дәстүрлі экономика",
+          "аралас экономика",
+          "нарықтық экономика",
+          "жаһандық экономика",
+          "жоспарлы экономика"
+        ],
+        answer: 1,
+        topic: "Әлеуметтану"
+      },
+      {
+        uid: "q67",
+        q: "Нақты саяси билік парламент пен үкіметтің қолында болатын , билеушінің өкілеттіктерін конституция мен заңдар шектейтін мемлекеттік басқару формасы?",
+        options: [
+          "Парламенттік республика",
+          "Президенттік республика",
+          "Абсолютті монархия",
+          "Аралас республика",
+          "Парламенттік монархия"
+        ],
+        answer: 0,
+        topic: "Саясаттану"
+      }
+    ]
+  }
+};
+</script>
+<script>
+(function() {
+  'use strict';
+
+  const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const KEY_LETTERS = { a: 0, b: 1, c: 2, d: 3, e: 4 };
+  const STORAGE_KEYS = {
+    theme: 'socquiz_theme',
+    mistakes: 'socquiz_mistakes_v1',
+    mastered: 'socquiz_mastered_v1',
+    lastScore: 'socquiz_last_score_v1',
+    prefs: 'socquiz_prefs_v1'
+  };
+
+  // Safe localStorage helpers
+  function storageGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function storageSet(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      // Ignore storage errors (private browsing, quota)
+    }
+  }
+  function storageSetRaw(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function shuffleArray(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  function formatTime(totalSec) {
+    const s = Math.max(0, Math.floor(totalSec));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    const pad = (n) => (n < 10 ? '0' + n : '' + n);
+    return hrs > 0 ? hrs + ':' + pad(mins) + ':' + pad(secs) : mins + ':' + pad(secs);
+  }
+
+  function getSvgCheck() {
+    return '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  }
+  function getSvgX() {
+    return '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  }
+
+  function highlightMatch(text, query) {
+    const safe = String(text);
+    const q = query.trim();
+    if (!q) return escapeHtml(safe);
+    const lowerText = safe.toLowerCase();
+    const lowerQ = q.toLowerCase();
+    let result = '';
+    let pos = 0;
+    while (pos < safe.length) {
+      const idx = lowerText.indexOf(lowerQ, pos);
+      if (idx === -1) {
+        result += escapeHtml(safe.slice(pos));
+        break;
+      }
+      result += escapeHtml(safe.slice(pos, idx));
+      result += '<mark>' + escapeHtml(safe.slice(idx, idx + q.length)) + '</mark>';
+      pos = idx + q.length;
+    }
+    return result;
+  }
+
+  // Load persisted data
+  const dataRoot = (typeof QUIZ_DATA !== 'undefined' && QUIZ_DATA) ? QUIZ_DATA : { unique: [], variants: { v1: [], v2: [], v3: [], v4: [] } };
+  const uniqueMap = new Map();
+  dataRoot.unique.forEach((item) => uniqueMap.set(item.uid, item));
+
+  const savedPrefs = storageGet(STORAGE_KEYS.prefs, {}) || {};
+  const state = {
+    screen: 'home',
+    mode: savedPrefs.mode === 'exam' ? 'exam' : 'study',
+    topic: savedPrefs.topic === 'Әлеуметтану' || savedPrefs.topic === 'Саясаттану' ? savedPrefs.topic : 'ALL',
+    shuffleQ: typeof savedPrefs.shuffleQ === 'boolean' ? savedPrefs.shuffleQ : true,
+    shuffleA: typeof savedPrefs.shuffleA === 'boolean' ? savedPrefs.shuffleA : true,
+    useTimer: typeof savedPrefs.useTimer === 'boolean' ? savedPrefs.useTimer : false,
+    mistakes: new Set(Array.isArray(storageGet(STORAGE_KEYS.mistakes, [])) ? storageGet(STORAGE_KEYS.mistakes, []) : []),
+    mastered: new Set(Array.isArray(storageGet(STORAGE_KEYS.mastered, [])) ? storageGet(STORAGE_KEYS.mastered, []) : []),
+    lastScore: storageGet(STORAGE_KEYS.lastScore, null),
+
+    // Active quiz session
+    session: null,
+    timerInterval: null,
+
+    // Results filter
+    reviewFilter: 'all',
+
+    // Bank state
+    bankTopic: 'ALL',
+    bankQuery: '',
+    bankHideAns: false,
+    bankRevealed: new Set(),
+
+    // Confirm callback
+    confirmAction: null
+  };
+
+  function savePrefs() {
+    storageSet(STORAGE_KEYS.prefs, {
+      mode: state.mode,
+      topic: state.topic,
+      shuffleQ: state.shuffleQ,
+      shuffleA: state.shuffleA,
+      useTimer: state.useTimer
+    });
+  }
+  function saveMistakes() {
+    storageSet(STORAGE_KEYS.mistakes, Array.from(state.mistakes));
+  }
+  function saveMastered() {
+    storageSet(STORAGE_KEYS.mastered, Array.from(state.mastered));
+  }
+  function saveLastScore(info) {
+    state.lastScore = info;
+    storageSet(STORAGE_KEYS.lastScore, info);
+  }
+
+  // Filter mistakes/mastered to valid known uids
+  if (uniqueMap.size > 0) {
+    for (const uid of Array.from(state.mistakes)) {
+      if (!uniqueMap.has(uid)) state.mistakes.delete(uid);
+    }
+    for (const uid of Array.from(state.mastered)) {
+      if (!uniqueMap.has(uid)) state.mastered.delete(uid);
+    }
+  }
+
+  // DOM refs
+  const $ = (id) => document.getElementById(id);
+  const screens = {
+    home: $('screen-home'),
+    quiz: $('screen-quiz'),
+    results: $('screen-results'),
+    bank: $('screen-bank')
+  };
+
+  // Toast
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  // Theme management
+  function applyThemeIcons() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.querySelectorAll('.ico-sun').forEach((el) => {
+      el.style.display = isDark ? 'block' : 'none';
+    });
+    document.querySelectorAll('.ico-moon').forEach((el) => {
+      el.style.display = isDark ? 'none' : 'block';
+    });
+  }
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    storageSetRaw(STORAGE_KEYS.theme, next);
+    applyThemeIcons();
+  }
+  document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', toggleTheme);
+  });
+  applyThemeIcons();
+
+  // Screen navigation
+  function showScreen(name) {
+    state.screen = name;
+    Object.keys(screens).forEach((k) => {
+      screens[k].classList.toggle('active', k === name);
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (name === 'home') {
+      stopTimer();
+      renderHome();
+    } else if (name === 'bank') {
+      stopTimer();
+      renderBank();
+    }
+  }
+
+  // Confirm Modal
+  function openConfirm(title, message, okLabel, onOk) {
+    $('confirm-title').textContent = title;
+    $('confirm-message').textContent = message;
+    $('btn-confirm-ok').textContent = okLabel || 'Растау';
+    state.confirmAction = onOk;
+    $('modal-confirm').classList.add('open');
+  }
+  function closeConfirm() {
+    $('modal-confirm').classList.remove('open');
+    state.confirmAction = null;
+  }
+  $('btn-confirm-cancel').addEventListener('click', closeConfirm);
+  $('btn-confirm-ok').addEventListener('click', () => {
+    const fn = state.confirmAction;
+    closeConfirm();
+    if (typeof fn === 'function') fn();
+  });
+  $('modal-confirm').addEventListener('click', (e) => {
+    if (e.target === $('modal-confirm')) closeConfirm();
+  });
+
+  // Pool helpers
+  function getFilteredUnique() {
+    if (state.topic === 'ALL') return dataRoot.unique.slice();
+    return dataRoot.unique.filter((item) => item.topic === state.topic);
+  }
+
+  // Home rendering
+  function renderHome() {
+    const allCount = dataRoot.unique.length;
+    const socCount = dataRoot.unique.filter((q) => q.topic === 'Әлеуметтану').length;
+    const polCount = dataRoot.unique.filter((q) => q.topic === 'Саясаттану').length;
+
+    $('topic-cnt-all').textContent = '(' + allCount + ')';
+    $('topic-cnt-soc').textContent = '(' + socCount + ')';
+    $('topic-cnt-pol').textContent = '(' + polCount + ')';
+
+    // Mode switch
+    const isStudy = state.mode === 'study';
+    $('mode-study').classList.toggle('active', isStudy);
+    $('mode-study').setAttribute('aria-selected', String(isStudy));
+    $('mode-exam').classList.toggle('active', !isStudy);
+    $('mode-exam').setAttribute('aria-selected', String(!isStudy));
+    $('mode-hint').textContent = isStudy
+      ? 'Жауапты басқанда бірден дұрыс/қате екенін көрсетеді.'
+      : 'Дұрыс жауаптар тест соңында ғана көрсетіледі. Жауапты өзгертуге болады.';
+    $('timer-toggle-row').classList.toggle('hidden', isStudy);
+
+    // Topic pills
+    $('home-topic-pills').querySelectorAll('.pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.topic === state.topic);
+    });
+
+    // Toggles
+    $('opt-shuffle-q').checked = state.shuffleQ;
+    $('opt-shuffle-a').checked = state.shuffleA;
+    $('opt-timer').checked = state.useTimer;
+
+    // Stats strip
+    const masteredCnt = state.mastered.size;
+    const mistakeCnt = state.mistakes.size;
+    $('stat-mastered').textContent = masteredCnt + ' / ' + allCount;
+    const mistakeEl = $('stat-mistakes');
+    mistakeEl.textContent = String(mistakeCnt);
+    mistakeEl.classList.toggle('is-wrong', mistakeCnt > 0);
+    $('stat-last').textContent = (state.lastScore && typeof state.lastScore.pct === 'number')
+      ? state.lastScore.pct + '%'
+      : '—';
+    const pctMastered = allCount > 0 ? Math.round((masteredCnt / allCount) * 100) : 0;
+    $('mastery-fill').style.width = pctMastered + '%';
+
+    // Deck counts
+    const filtered = getFilteredUnique();
+    const topicSuffix = state.topic === 'ALL' ? 'Қайталанбайтын толық база' : state.topic + ' бойынша';
+    $('deck-unique-meta').textContent = filtered.length + ' сұрақ · ' + topicSuffix;
+    $('deck-unique').disabled = filtered.length === 0;
+
+    const rndCount = Math.min(25, filtered.length);
+    $('deck-random-count').textContent = rndCount + ' сұрақ';
+    $('deck-random').disabled = rndCount === 0;
+
+    ['v1', 'v2', 'v3', 'v4'].forEach((vk) => {
+      const len = (dataRoot.variants && Array.isArray(dataRoot.variants[vk])) ? dataRoot.variants[vk].length : 0;
+      const el = $('deck-' + vk + '-count');
+      if (el) el.textContent = len + ' сұрақ';
+    });
+
+    // Mistakes card
+    const mCard = $('deck-mistakes');
+    const mClear = $('btn-clear-mistakes');
+    $('deck-mistakes-badge').textContent = mistakeCnt + ' сұрақ';
+    if (mistakeCnt > 0) {
+      mCard.classList.remove('is-disabled');
+      mCard.setAttribute('aria-disabled', 'false');
+      mCard.setAttribute('tabindex', '0');
+      $('deck-mistakes-sub').textContent = 'Қате кеткен сұрақтарды қайталау';
+      mClear.style.display = 'inline-flex';
+    } else {
+      mCard.classList.add('is-disabled');
+      mCard.setAttribute('aria-disabled', 'true');
+      mCard.setAttribute('tabindex', '-1');
+      $('deck-mistakes-sub').textContent = 'Әзірге қате жоқ';
+      mClear.style.display = 'none';
+    }
+  }
+
+  // Home interactions
+  $('mode-study').addEventListener('click', () => {
+    state.mode = 'study';
+    savePrefs();
+    renderHome();
+  });
+  $('mode-exam').addEventListener('click', () => {
+    state.mode = 'exam';
+    savePrefs();
+    renderHome();
+  });
+  $('home-topic-pills').addEventListener('click', (e) => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    state.topic = pill.dataset.topic;
+    savePrefs();
+    renderHome();
+  });
+  $('opt-shuffle-q').addEventListener('change', (e) => {
+    state.shuffleQ = e.target.checked;
+    savePrefs();
+  });
+  $('opt-shuffle-a').addEventListener('change', (e) => {
+    state.shuffleA = e.target.checked;
+    savePrefs();
+  });
+  $('opt-timer').addEventListener('change', (e) => {
+    state.useTimer = e.target.checked;
+    savePrefs();
+  });
+
+  // Deck launchers
+  $('deck-unique').addEventListener('click', () => {
+    const pool = getFilteredUnique();
+    const label = state.topic === 'ALL' ? 'Барлық бірегей' : state.topic;
+    startSession(pool, label, 'unique', state.shuffleQ);
+  });
+  $('deck-random').addEventListener('click', () => {
+    const pool = shuffleArray(getFilteredUnique()).slice(0, 25);
+    startSession(pool, 'Кездейсоқ емтихан', 'random', false);
+  });
+  document.querySelectorAll('.deck-card[data-variant]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const vk = btn.dataset.variant;
+      const list = (dataRoot.variants && dataRoot.variants[vk]) ? dataRoot.variants[vk] : [];
+      const num = vk.replace('v', '');
+      startSession(list, num + '-нұсқа', vk, state.shuffleQ);
+    });
+  });
+
+  function launchMistakesDeck() {
+    if (state.mistakes.size === 0) return;
+    const pool = Array.from(state.mistakes).map((uid) => uniqueMap.get(uid)).filter(Boolean);
+    startSession(pool, 'Қателермен жұмыс', 'mistakes', state.shuffleQ);
+  }
+  $('deck-mistakes').addEventListener('click', (e) => {
+    if (e.target.closest('#btn-clear-mistakes')) return;
+    launchMistakesDeck();
+  });
+  $('deck-mistakes').addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === $('deck-mistakes')) {
+      e.preventDefault();
+      launchMistakesDeck();
+    }
+  });
+  $('btn-clear-mistakes').addEventListener('click', (e) => {
+    e.stopPropagation();
+    openConfirm(
+      'Қателер тізімін тазалау',
+      'Сақталған ' + state.mistakes.size + ' қате сұрақтың тізімін толығымен өшіргіңіз келе ме?',
+      'Тазалау',
+      () => {
+        state.mistakes.clear();
+        saveMistakes();
+        renderHome();
+        showToast('Қателер тізімі тазаланды');
+      }
+    );
+  });
+
+  $('btn-open-bank').addEventListener('click', () => showScreen('bank'));
+
+  // Build prepared question object (SAFE shuffling that preserves correctness)
+  function prepareQuestion(rawItem) {
+    const tagged = rawItem.options.map((text, idx) => ({
+      text: text,
+      isCorrect: idx === rawItem.answer
+    }));
+    const opts = state.shuffleA ? shuffleArray(tagged) : tagged;
+    const correctIdx = opts.findIndex((o) => o.isCorrect);
+    return {
+      uid: rawItem.uid,
+      q: rawItem.q,
+      topic: rawItem.topic,
+      options: opts.map((o) => o.text),
+      correctIdx: correctIdx >= 0 ? correctIdx : 0,
+      chosenIdx: null,
+      locked: false,
+      flagged: false,
+      wasMistake: state.mistakes.has(rawItem.uid)
+    };
+  }
+
+  function startSession(rawList, deckTitle, deckKey, shouldShuffleQ) {
+    if (!rawList || rawList.length === 0) return;
+    const ordered = shouldShuffleQ ? shuffleArray(rawList) : rawList.slice();
+    const questions = ordered.map(prepareQuestion);
+    const isCountdown = state.mode === 'exam' && state.useTimer;
+    const countdownSec = isCountdown ? Math.max(15 * 60, questions.length * 60) : 0;
+
+    state.session = {
+      deckTitle: deckTitle,
+      deckKey: deckKey,
+      rawList: rawList.slice(),
+      mode: state.mode,
+      questions: questions,
+      index: 0,
+      streak: 0,
+      bestStreak: 0,
+      startedAt: Date.now(),
+      elapsedSec: 0,
+      isCountdown: isCountdown,
+      countdownSec: countdownSec,
+      finished: false
+    };
+
+    showScreen('quiz');
+    renderQuiz();
+    startTimer();
+  }
+
+  // Timer
+  function stopTimer() {
+    if (state.timerInterval) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+  }
+  function updateStatusPill() {
+    const sess = state.session;
+    if (!sess) return;
+    const pill = $('quiz-status-pill');
+    pill.classList.remove('is-score', 'is-warn', 'is-danger');
+
+    if (sess.mode === 'study') {
+      const correctCnt = sess.questions.filter((q) => q.locked && q.chosenIdx === q.correctIdx).length;
+      const answeredCnt = sess.questions.filter((q) => q.locked).length;
+      pill.classList.add('is-score');
+      pill.textContent = sess.streak >= 2
+        ? '✓ ' + correctCnt + ' · 🔥 ' + sess.streak
+        : '✓ ' + correctCnt + '/' + answeredCnt;
+    } else {
+      if (sess.isCountdown) {
+        const left = Math.max(0, sess.countdownSec - sess.elapsedSec);
+        pill.textContent = formatTime(left);
+        if (left <= 30) pill.classList.add('is-danger');
+        else if (left <= 120) pill.classList.add('is-warn');
+      } else {
+        pill.textContent = formatTime(sess.elapsedSec);
+      }
+    }
+  }
+  function startTimer() {
+    stopTimer();
+    const sess = state.session;
+    if (!sess) return;
+    updateStatusPill();
+    state.timerInterval = setInterval(() => {
+      if (!state.session || state.session.finished) {
+        stopTimer();
+        return;
+      }
+      state.session.elapsedSec = Math.floor((Date.now() - state.session.startedAt) / 1000);
+      if (state.session.mode === 'exam') {
+        updateStatusPill();
+        if (state.session.isCountdown && state.session.elapsedSec >= state.session.countdownSec) {
+          stopTimer();
+          showToast('Уақыт аяқталды! Нәтижелер есептелді');
+          finishQuiz();
+        }
+      }
+    }, 1000);
+  }
+
+  // Render active quiz question
+  function renderQuiz() {
+    const sess = state.session;
+    if (!sess) return;
+    const total = sess.questions.length;
+    const idx = sess.index;
+    const item = sess.questions[idx];
+
+    $('quiz-progress-text').textContent = (idx + 1) + ' / ' + total;
+    $('quiz-deck-label').textContent = sess.deckTitle;
+    const pct = total > 0 ? ((idx + 1) / total) * 100 : 0;
+    $('quiz-progress-fill').style.width = pct + '%';
+
+    updateStatusPill();
+
+    // Re-trigger subtle animation on question change
+    const card = $('question-card');
+    card.style.animation = 'none';
+    void card.offsetWidth;
+    card.style.animation = '';
+
+    $('q-num-badge').textContent = '№' + (idx + 1);
+    const topicBadge = $('q-topic-badge');
+    topicBadge.textContent = item.topic;
+    topicBadge.className = 'topic-badge ' + (item.topic === 'Саясаттану' ? 'is-pol' : 'is-soc');
+
+    $('q-mistake-tag').style.display = item.wasMistake ? 'inline-flex' : 'none';
+
+    const flagBtn = $('btn-flag-q');
+    flagBtn.classList.toggle('flagged', item.flagged);
+    flagBtn.setAttribute('aria-pressed', String(item.flagged));
+    flagBtn.querySelector('.flag-label').textContent = item.flagged ? 'Белгіленген' : 'Белгілеу';
+
+    $('q-stem').textContent = item.q;
+
+    // Options
+    const optContainer = $('q-options');
+    optContainer.innerHTML = '';
+    item.options.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.dataset.idx = String(oIdx);
+
+      let iconHtml = '';
+      if (sess.mode === 'study' && item.locked) {
+        btn.classList.add('is-locked');
+        btn.setAttribute('aria-disabled', 'true');
+        if (oIdx === item.correctIdx) {
+          btn.classList.add('is-correct');
+          iconHtml = getSvgCheck();
+        } else if (oIdx === item.chosenIdx) {
+          btn.classList.add('is-wrong');
+          iconHtml = getSvgX();
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      } else if (sess.mode === 'exam' && item.chosenIdx === oIdx) {
+        btn.classList.add('is-selected');
+      }
+
+      const letter = LETTERS[oIdx] || String(oIdx + 1);
+      btn.innerHTML =
+        '<span class="opt-letter">' + letter + '</span>' +
+        '<span class="opt-text wrap-text">' + escapeHtml(optText) + '</span>' +
+        '<span class="opt-state-icon">' + iconHtml + '</span>';
+
+      btn.addEventListener('click', () => selectOption(oIdx));
+      optContainer.appendChild(btn);
+    });
+
+    // Feedback banner (study mode)
+    const fb = $('q-feedback');
+    if (sess.mode === 'study' && item.locked) {
+      const isRight = item.chosenIdx === item.correctIdx;
+      const rightLetter = LETTERS[item.correctIdx] || String(item.correctIdx + 1);
+      fb.className = 'feedback-banner ' + (isRight ? 'is-correct' : 'is-wrong');
+      fb.innerHTML = isRight
+        ? getSvgCheck() + '<span>Дұрыс!</span>'
+        : getSvgX() + '<span>Қате! Дұрыс жауап: ' + rightLetter + '</span>';
+      fb.style.display = 'flex';
+    } else {
+      fb.style.display = 'none';
+      fb.innerHTML = '';
+    }
+
+    // Bottom navigation
+    $('btn-prev').disabled = idx === 0;
+    const isLast = idx === total - 1;
+    $('btn-next-label').textContent = isLast ? 'Аяқтау' : 'Келесі';
+    const nextIco = $('btn-next-ico');
+    nextIco.innerHTML = isLast
+      ? '<polyline points="20 6 9 17 4 12"/>'
+      : '<polyline points="9 18 15 12 9 6"/>';
+
+    const answeredCount = sess.questions.filter((q) => q.chosenIdx !== null).length;
+    $('bottom-answered-info').textContent = sess.mode === 'exam'
+      ? answeredCount + ' / ' + total + ' жауап'
+      : '';
+  }
+
+  function selectOption(oIdx) {
+    const sess = state.session;
+    if (!sess || sess.finished) return;
+    const item = sess.questions[sess.index];
+    if (oIdx < 0 || oIdx >= item.options.length) return;
+
+    if (sess.mode === 'study') {
+      if (item.locked) return;
+      item.chosenIdx = oIdx;
+      item.locked = true;
+      const isRight = oIdx === item.correctIdx;
+      if (isRight) {
+        sess.streak += 1;
+        if (sess.streak > sess.bestStreak) sess.bestStreak = sess.streak;
+        state.mistakes.delete(item.uid);
+        state.mastered.add(item.uid);
+      } else {
+        sess.streak = 0;
+        state.mistakes.add(item.uid);
+        state.mastered.delete(item.uid);
+      }
+      saveMistakes();
+      saveMastered();
+      renderQuiz();
+    } else {
+      item.chosenIdx = oIdx;
+      renderQuiz();
+    }
+  }
+
+  function toggleFlag() {
+    const sess = state.session;
+    if (!sess || sess.finished) return;
+    const item = sess.questions[sess.index];
+    item.flagged = !item.flagged;
+    const flagBtn = $('btn-flag-q');
+    flagBtn.classList.toggle('flagged', item.flagged);
+    flagBtn.setAttribute('aria-pressed', String(item.flagged));
+    flagBtn.querySelector('.flag-label').textContent = item.flagged ? 'Белгіленген' : 'Белгілеу';
+  }
+  $('btn-flag-q').addEventListener('click', toggleFlag);
+
+  function goPrev() {
+    const sess = state.session;
+    if (!sess || sess.index === 0) return;
+    sess.index -= 1;
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function goNextOrFinish() {
+    const sess = state.session;
+    if (!sess) return;
+    if (sess.index < sess.questions.length - 1) {
+      sess.index += 1;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      requestFinishQuiz();
+    }
+  }
+
+  function requestFinishQuiz() {
+    const sess = state.session;
+    if (!sess) return;
+    const unanswered = sess.questions.filter((q) => q.chosenIdx === null).length;
+    if (unanswered > 0) {
+      openConfirm(
+        'Тестті аяқтау',
+        unanswered + ' сұраққа жауап берілмеген. Бәрібір нәтижені көргіңіз келе ме?',
+        'Бәрібір аяқтау',
+        finishQuiz
+      );
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function finishQuiz() {
+    const sess = state.session;
+    if (!sess || sess.finished) return;
+    sess.finished = true;
+    sess.elapsedSec = Math.floor((Date.now() - sess.startedAt) / 1000);
+    stopTimer();
+    closeMapModal();
+
+    // Update mistakes & mastered for exam mode (study mode already updated live)
+    if (sess.mode === 'exam') {
+      let dirtyM = false;
+      let dirtyK = false;
+      sess.questions.forEach((q) => {
+        if (q.chosenIdx === null) return;
+        if (q.chosenIdx === q.correctIdx) {
+          if (state.mistakes.delete(q.uid)) dirtyM = true;
+          if (!state.mastered.has(q.uid)) { state.mastered.add(q.uid); dirtyK = true; }
+        } else {
+          if (!state.mistakes.has(q.uid)) { state.mistakes.add(q.uid); dirtyM = true; }
+          if (state.mastered.delete(q.uid)) dirtyK = true;
+        }
+      });
+      if (dirtyM) saveMistakes();
+      if (dirtyK) saveMastered();
+    }
+
+    const total = sess.questions.length;
+    const correct = sess.questions.filter((q) => q.chosenIdx === q.correctIdx).length;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    saveLastScore({ pct: pct, correct: correct, total: total, deck: sess.deckTitle, at: Date.now() });
+
+    state.reviewFilter = 'all';
+    showScreen('results');
+    renderResults();
+  }
+
+  $('btn-prev').addEventListener('click', goPrev);
+  $('btn-next').addEventListener('click', goNextOrFinish);
+
+  $('btn-quiz-back').addEventListener('click', () => {
+    const sess = state.session;
+    const answered = sess ? sess.questions.filter((q) => q.chosenIdx !== null).length : 0;
+    if (sess && !sess.finished && answered > 0) {
+      openConfirm(
+        'Басты бетке оралу',
+        'Ағымдағы тест аяқталмаған (' + answered + ' жауап берілді). Шыққыңыз келе ме?',
+        'Шығу',
+        () => showScreen('home')
+      );
+    } else {
+      showScreen('home');
+    }
+  });
+
+  // Question Map Modal
+  function openMapModal() {
+    const sess = state.session;
+    if (!sess) return;
+    renderMapModal();
+    $('modal-map').classList.add('open');
+  }
+  function closeMapModal() {
+    $('modal-map').classList.remove('open');
+  }
+  function renderMapModal() {
+    const sess = state.session;
+    if (!sess) return;
+    const total = sess.questions.length;
+    const answered = sess.questions.filter((q) => q.chosenIdx !== null).length;
+    const flagged = sess.questions.filter((q) => q.flagged).length;
+
+    $('map-summary').innerHTML =
+      '<span>Жауап: ' + answered + ' / ' + total + '</span>' +
+      '<span>Қалды: ' + (total - answered) + '</span>' +
+      '<span>Белгіленген: ' + flagged + '</span>';
+
+    const grid = $('map-grid');
+    grid.innerHTML = '';
+    sess.questions.forEach((q, idx) => {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'map-cell tabular';
+      cell.setAttribute('aria-label', (idx + 1) + '-сұрақ');
+      if (idx === sess.index) cell.classList.add('is-current');
+      if (sess.mode === 'study' && q.locked) {
+        cell.classList.add(q.chosenIdx === q.correctIdx ? 'is-correct' : 'is-wrong');
+      } else if (q.chosenIdx !== null) {
+        cell.classList.add('is-answered');
+      }
+      cell.textContent = String(idx + 1);
+      if (q.flagged) {
+        const dot = document.createElement('span');
+        dot.className = 'flag-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        cell.appendChild(dot);
+      }
+      cell.addEventListener('click', () => {
+        sess.index = idx;
+        closeMapModal();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      grid.appendChild(cell);
+    });
+
+    const legend = $('map-legend');
+    if (sess.mode === 'study') {
+      legend.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch is-correct"></span>Дұрыс</span>' +
+        '<span class="legend-item"><span class="legend-swatch is-wrong"></span>Қате</span>' +
+        '<span class="legend-item"><span class="legend-swatch"></span>Жауап жоқ</span>' +
+        '<span class="legend-item"><span class="legend-swatch is-flag"></span>Белгіленген</span>';
+    } else {
+      legend.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch is-answered"></span>Жауап берілді</span>' +
+        '<span class="legend-item"><span class="legend-swatch"></span>Жауап жоқ</span>' +
+        '<span class="legend-item"><span class="legend-swatch is-flag"></span>Белгіленген</span>';
+    }
+  }
+  $('btn-open-map').addEventListener('click', openMapModal);
+  $('btn-close-map').addEventListener('click', closeMapModal);
+  $('btn-map-close-foot').addEventListener('click', closeMapModal);
+  $('btn-map-finish').addEventListener('click', () => {
+    closeMapModal();
+    requestFinishQuiz();
+  });
+  $('modal-map').addEventListener('click', (e) => {
+    if (e.target === $('modal-map')) closeMapModal();
+  });
+
+  // Results Screen
+  function renderResults() {
+    const sess = state.session;
+    if (!sess) return;
+    const total = sess.questions.length;
+    const correct = sess.questions.filter((q) => q.chosenIdx === q.correctIdx).length;
+    const skipped = sess.questions.filter((q) => q.chosenIdx === null).length;
+    const wrong = total - correct - skipped;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    $('results-deck-sub').textContent = sess.deckTitle + ' · ' + (sess.mode === 'study' ? 'Оқу режимі' : 'Емтихан режимі');
+    $('results-pct').textContent = pct + '%';
+    $('results-frac').textContent = correct + ' / ' + total;
+    $('res-correct').textContent = String(correct);
+    $('res-wrong').textContent = String(wrong);
+    $('res-skipped').textContent = String(skipped);
+    $('res-time').textContent = formatTime(sess.elapsedSec);
+
+    let title = 'Тағы жаттығып көріңіз';
+    let ringColor = 'var(--wrong)';
+    if (pct >= 90) { title = 'Керемет нәтиже!'; ringColor = 'var(--correct)'; }
+    else if (pct >= 75) { title = 'Жақсы нәтиже!'; ringColor = 'var(--accent)'; }
+    else if (pct >= 50) { title = 'Жаман емес, жалғастырыңыз!'; ringColor = 'var(--flag)'; }
+
+    $('results-title').textContent = title;
+    $('results-meta').textContent = sess.mode === 'study' && sess.bestStreak >= 2
+      ? 'Ең ұзақ дұрыс жауаптар сериясы: ' + sess.bestStreak
+      : (skipped > 0 ? 'Өткізілген сұрақтар қателерге қосылмады.' : 'Барлық сұрақтарға жауап берілді.');
+
+    // Animate SVG ring
+    const circumference = 2 * Math.PI * 50;
+    const ring = $('ring-progress');
+    ring.style.stroke = ringColor;
+    ring.style.strokeDasharray = circumference.toFixed(2);
+    ring.style.strokeDashoffset = circumference.toFixed(2);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const offset = circumference * (1 - pct / 100);
+        ring.style.strokeDashoffset = offset.toFixed(2);
+      });
+    });
+
+    // Retry wrong button
+    const retryBtn = $('btn-retry-wrong');
+    if (wrong > 0) {
+      retryBtn.style.display = 'inline-flex';
+      retryBtn.textContent = 'Қателерді қайталау (' + wrong + ')';
+    } else {
+      retryBtn.style.display = 'none';
+    }
+
+    // Build review tabs dynamically
+    const tabsEl = $('review-tabs');
+    tabsEl.innerHTML = '';
+    const tabDefs = [
+      { id: 'all', label: 'Барлығы (' + total + ')' },
+      { id: 'wrong', label: 'Қателер (' + wrong + ')' },
+      { id: 'correct', label: 'Дұрыс (' + correct + ')' }
+    ];
+    if (skipped > 0) {
+      tabDefs.push({ id: 'skipped', label: 'Өткізілген (' + skipped + ')' });
+    }
+    tabDefs.forEach((td) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill tabular' + (state.reviewFilter === td.id ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(state.reviewFilter === td.id));
+      b.textContent = td.label;
+      b.addEventListener('click', () => {
+        state.reviewFilter = td.id;
+        tabsEl.querySelectorAll('.pill').forEach((p, i) => {
+          const active = tabDefs[i].id === state.reviewFilter;
+          p.classList.toggle('active', active);
+          p.setAttribute('aria-selected', String(active));
+        });
+        renderReviewList();
+      });
+      tabsEl.appendChild(b);
+    });
+
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const sess = state.session;
+    if (!sess) return;
+    const listEl = $('review-list');
+    listEl.innerHTML = '';
+
+    const entries = sess.questions.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+      if (state.reviewFilter === 'correct') return q.chosenIdx === q.correctIdx;
+      if (state.reviewFilter === 'wrong') return q.chosenIdx !== null && q.chosenIdx !== q.correctIdx;
+      if (state.reviewFilter === 'skipped') return q.chosenIdx === null;
+      return true;
+    });
+
+    if (entries.length === 0) {
+      listEl.innerHTML = '<div class="card empty-state">Бұл сүзгі бойынша сұрақ жоқ.</div>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    entries.forEach(({ q, idx }) => {
+      const isSkip = q.chosenIdx === null;
+      const isRight = !isSkip && q.chosenIdx === q.correctIdx;
+      const stateCls = isSkip ? 'is-skipped' : (isRight ? 'is-correct' : 'is-wrong');
+      const statusText = isSkip ? 'Өткізілген' : (isRight ? 'Дұрыс' : 'Қате');
+
+      const card = document.createElement('article');
+      card.className = 'review-item ' + stateCls;
+
+      const rightLetter = LETTERS[q.correctIdx] || String(q.correctIdx + 1);
+      let answersHtml = '';
+      if (!isSkip && !isRight) {
+        const wrongLetter = LETTERS[q.chosenIdx] || String(q.chosenIdx + 1);
+        answersHtml +=
+          '<div class="review-ans is-chosen-wrong">' +
+          '<span class="review-ans-tag">Сіздің жауабыңыз (' + wrongLetter + '):</span>' +
+          '<span class="review-ans-text wrap-text">' + escapeHtml(q.options[q.chosenIdx]) + '</span>' +
+          '</div>';
+      } else if (isSkip) {
+        answersHtml +=
+          '<div class="review-ans is-skip-note"><span>Жауап берілмеді</span></div>';
+      }
+      answersHtml +=
+        '<div class="review-ans is-right">' +
+        '<span class="review-ans-tag">Дұрыс жауап (' + rightLetter + '):</span>' +
+        '<span class="wrap-text">' + escapeHtml(q.options[q.correctIdx]) + '</span>' +
+        '</div>';
+
+      card.innerHTML =
+        '<div class="review-meta">' +
+          '<div class="q-meta-left">' +
+            '<span class="q-num-badge tabular">№' + (idx + 1) + '</span>' +
+            '<span class="topic-badge ' + (q.topic === 'Саясаттану' ? 'is-pol' : 'is-soc') + '">' + escapeHtml(q.topic) + '</span>' +
+          '</div>' +
+          '<span class="review-status ' + stateCls + '">' + statusText + '</span>' +
+        '</div>' +
+        '<p class="review-q wrap-text">' + escapeHtml(q.q) + '</p>' +
+        answersHtml;
+
+      frag.appendChild(card);
+    });
+    listEl.appendChild(frag);
+  }
+
+  $('btn-retry-wrong').addEventListener('click', () => {
+    const sess = state.session;
+    if (!sess) return;
+    const wrongUids = sess.questions
+      .filter((q) => q.chosenIdx !== null && q.chosenIdx !== q.correctIdx)
+      .map((q) => q.uid);
+    const pool = wrongUids.map((uid) => uniqueMap.get(uid)).filter(Boolean);
+    if (pool.length === 0) return;
+    startSession(pool, 'Қателерді қайталау', 'retry', state.shuffleQ);
+  });
+  $('btn-restart').addEventListener('click', () => {
+    const sess = state.session;
+    if (!sess) return;
+    startSession(sess.rawList, sess.deckTitle, sess.deckKey, state.shuffleQ);
+  });
+  $('btn-results-home').addEventListener('click', () => showScreen('home'));
+  $('btn-results-home-top').addEventListener('click', () => showScreen('home'));
+
+  // Searchable Answer Bank
+  function renderBank() {
+    const query = state.bankQuery.trim();
+    const lowerQ = query.toLowerCase();
+
+    $('bank-search-clear').classList.toggle('visible', state.bankQuery.length > 0);
+    $('bank-topic-pills').querySelectorAll('.pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.topic === state.bankTopic);
+    });
+
+    const hideBtn = $('btn-toggle-hide-ans');
+    $('hide-ans-label').textContent = state.bankHideAns ? 'Жауаптарды көрсету' : 'Жауаптарды жасыру';
+    hideBtn.classList.toggle('active', state.bankHideAns);
+    hideBtn.style.borderColor = state.bankHideAns ? 'var(--accent-border)' : '';
+    hideBtn.style.color = state.bankHideAns ? 'var(--accent-text)' : '';
+    hideBtn.style.background = state.bankHideAns ? 'var(--accent-soft)' : '';
+
+    const topicPool = state.bankTopic === 'ALL'
+      ? dataRoot.unique
+      : dataRoot.unique.filter((item) => item.topic === state.bankTopic);
+
+    const matched = lowerQ
+      ? topicPool.filter((item) => {
+          if (item.q.toLowerCase().includes(lowerQ)) return true;
+          return item.options.some((opt) => opt.toLowerCase().includes(lowerQ));
+        })
+      : topicPool;
+
+    $('bank-count-badge').textContent = matched.length + ' / ' + dataRoot.unique.length;
+
+    const listEl = $('bank-list');
+    listEl.innerHTML = '';
+    if (matched.length === 0) {
+      listEl.innerHTML = '<div class="card empty-state">«' + escapeHtml(query) + '» бойынша ештеңе табылмады.</div>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    matched.forEach((item, idx) => {
+      const card = document.createElement('article');
+      card.className = 'bank-item';
+      const isHidden = state.bankHideAns && !state.bankRevealed.has(item.uid);
+      const isMistake = state.mistakes.has(item.uid);
+
+      const optsHtml = item.options.map((opt, oIdx) => {
+        const isRight = oIdx === item.answer && !isHidden;
+        const letter = LETTERS[oIdx] || String(oIdx + 1);
+        return (
+          '<div class="bank-opt' + (isRight ? ' is-right' : '') + '">' +
+            '<span class="bank-opt-letter">' + letter + ')</span>' +
+            '<span class="wrap-text" style="flex:1;min-width:0;">' + highlightMatch(opt, query) + '</span>' +
+            (isRight ? getSvgCheck() : '') +
+          '</div>'
+        );
+      }).join('');
+
+      const revealHtml = state.bankHideAns
+        ? '<button type="button" class="bank-reveal-btn" data-uid="' + escapeHtml(item.uid) + '">' +
+            (isHidden ? 'Жауапты көрсету' : 'Жасыру') +
+          '</button>'
+        : '';
+
+      card.innerHTML =
+        '<div class="bank-item-meta">' +
+          '<span class="q-num-badge tabular">#' + (idx + 1) + '</span>' +
+          '<span class="topic-badge ' + (item.topic === 'Саясаттану' ? 'is-pol' : 'is-soc') + '">' + escapeHtml(item.topic) + '</span>' +
+          (isMistake ? '<span class="mistake-tag">Қателерде бар</span>' : '') +
+        '</div>' +
+        '<p class="bank-q wrap-text">' + highlightMatch(item.q, query) + '</p>' +
+        '<div class="bank-opts">' + optsHtml + '</div>' +
+        revealHtml;
+
+      frag.appendChild(card);
+    });
+    listEl.appendChild(frag);
+  }
+
+  $('btn-bank-back').addEventListener('click', () => showScreen('home'));
+  $('bank-search').addEventListener('input', (e) => {
+    state.bankQuery = e.target.value;
+    renderBank();
+  });
+  $('bank-search-clear').addEventListener('click', () => {
+    state.bankQuery = '';
+    $('bank-search').value = '';
+    $('bank-search').focus();
+    renderBank();
+  });
+  $('bank-topic-pills').addEventListener('click', (e) => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    state.bankTopic = pill.dataset.topic;
+    renderBank();
+  });
+  $('btn-toggle-hide-ans').addEventListener('click', () => {
+    state.bankHideAns = !state.bankHideAns;
+    state.bankRevealed.clear();
+    renderBank();
+  });
+  $('bank-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('.bank-reveal-btn');
+    if (!btn) return;
+    const uid = btn.dataset.uid;
+    if (state.bankRevealed.has(uid)) state.bankRevealed.delete(uid);
+    else state.bankRevealed.add(uid);
+    renderBank();
+  });
+
+  // Global keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+    const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+    if (e.key === 'Escape') {
+      if ($('modal-confirm').classList.contains('open')) {
+        closeConfirm();
+        return;
+      }
+      if ($('modal-map').classList.contains('open')) {
+        closeMapModal();
+        return;
+      }
+      return;
+    }
+
+    if (isTyping || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ($('modal-confirm').classList.contains('open')) return;
+
+    if (state.screen !== 'quiz' || !state.session || state.session.finished) return;
+
+    const mapOpen = $('modal-map').classList.contains('open');
+    const lower = e.key.toLowerCase();
+
+    if (lower === 'm') {
+      e.preventDefault();
+      if (mapOpen) closeMapModal();
+      else openMapModal();
+      return;
+    }
+    if (mapOpen) return;
+
+    if (lower === 'f') {
+      e.preventDefault();
+      toggleFlag();
+      return;
+    }
+
+    if (e.key >= '1' && e.key <= '5') {
+      const idx = parseInt(e.key, 10) - 1;
+      if (idx < state.session.questions[state.session.index].options.length) {
+        e.preventDefault();
+        selectOption(idx);
+      }
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(KEY_LETTERS, lower)) {
+      const idx = KEY_LETTERS[lower];
+      if (idx < state.session.questions[state.session.index].options.length) {
+        e.preventDefault();
+        selectOption(idx);
+      }
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'Enter') {
+      e.preventDefault();
+      goNextOrFinish();
+      return;
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrev();
+    }
+  });
+
+  // Initial render
+  renderHome();
+})();
+</script>
+</body>
+</html>
